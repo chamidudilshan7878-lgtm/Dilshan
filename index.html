@@ -557,6 +557,31 @@
             flex-shrink: 0;
         }
 
+        .tt-caption-text {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            word-break: break-word;
+            white-space: pre-line;
+        }
+
+        .tt-see-more-btn {
+            background: none;
+            border: none;
+            color: var(--text-sub);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 2px 0 6px 0;
+            cursor: pointer;
+            text-decoration: underline;
+            display: inline-block;
+        }
+
+        .tt-see-more-btn:hover {
+            color: var(--text-main);
+        }
+
         .tt-stats-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -724,7 +749,7 @@
                 <h1>DILSHAN ALL IN ONE</h1>
             </header>
 
-            <!-- Smart App Install Button (Hidden when installed) -->
+            <!-- Smart App Install Button (Hidden when installed, shows when uninstalled) -->
             <button id="installAppBtn" class="install-app-btn" onclick="installPwaApp()">📲 INSTALL APP</button>
 
             <!-- Video Feature Container -->
@@ -1461,26 +1486,42 @@
             });
         }
 
-        // Smart App Install Button State (Hides when installed, shows when uninstalled)
+        // Smart App Install Button State (Native PWA Popup + Auto Hide/Show)
         let deferredInstallPrompt = null;
         const installAppBtn = document.getElementById('installAppBtn');
+        const standaloneMediaQuery = window.matchMedia('(display-mode: standalone)');
+        const fullscreenMediaQuery = window.matchMedia('(display-mode: fullscreen)');
 
         function isAppInstalled() {
-            const standaloneDisplay = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches;
-            const iosStandalone = window.navigator.standalone === true;
-            const localFlag = localStorage.getItem('pwa_app_installed') === 'true';
-            return standaloneDisplay || iosStandalone || localFlag;
+            const isStandalone = standaloneMediaQuery.matches || fullscreenMediaQuery.matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                localStorage.setItem('pwa_app_installed', 'true');
+                return true;
+            }
+            return localStorage.getItem('pwa_app_installed') === 'true';
         }
 
         function refreshInstallButtonVisibility() {
             if (!installAppBtn) return;
             if (isAppInstalled()) {
                 installAppBtn.style.display = 'none';
-            } else if (deferredInstallPrompt) {
-                installAppBtn.style.display = 'block';
             } else {
                 installAppBtn.style.display = 'block';
             }
+        }
+
+        async function checkInstalledAppsStatus() {
+            if (navigator.getInstalledRelatedApps) {
+                try {
+                    const relatedApps = await navigator.getInstalledRelatedApps();
+                    if (Array.isArray(relatedApps) && relatedApps.length > 0) {
+                        localStorage.setItem('pwa_app_installed', 'true');
+                    } else if (!standaloneMediaQuery.matches && !fullscreenMediaQuery.matches && window.navigator.standalone !== true) {
+                        localStorage.removeItem('pwa_app_installed');
+                    }
+                } catch (_) {}
+            }
+            refreshInstallButtonVisibility();
         }
 
         window.addEventListener('beforeinstallprompt', (e) => {
@@ -1496,7 +1537,18 @@
             refreshInstallButtonVisibility();
         });
 
+        standaloneMediaQuery.addEventListener('change', refreshInstallButtonVisibility);
+        fullscreenMediaQuery.addEventListener('change', refreshInstallButtonVisibility);
+        window.addEventListener('focus', checkInstalledAppsStatus);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkInstalledAppsStatus();
+        });
+
         async function installPwaApp() {
+            if (isAppInstalled()) {
+                refreshInstallButtonVisibility();
+                return;
+            }
             if (deferredInstallPrompt) {
                 deferredInstallPrompt.prompt();
                 const choiceResult = await deferredInstallPrompt.userChoice;
@@ -1506,19 +1558,8 @@
                     refreshInstallButtonVisibility();
                 }
             } else {
-                alert("To install this app: open your browser menu (⋮) and tap 'Install app' or 'Add to Home screen'.");
+                alert("App install popup requires HTTPS with valid manifest.json & sw.js. On Chrome menu (⋮), tap 'Install app' or 'Add to Home screen'.");
             }
-        }
-
-        if (navigator.getInstalledRelatedApps) {
-            navigator.getInstalledRelatedApps().then(apps => {
-                if (apps && apps.length > 0) {
-                    localStorage.setItem('pwa_app_installed', 'true');
-                } else {
-                    localStorage.removeItem('pwa_app_installed');
-                }
-                refreshInstallButtonVisibility();
-            }).catch(() => refreshInstallButtonVisibility());
         }
 
         // Auto-recover video if it gets stuck / pauses unexpectedly
@@ -1589,7 +1630,7 @@
             updateUnitOptions();
             fetchLiveRates();
             renderQrTypeFields();
-            refreshInstallButtonVisibility();
+            checkInstalledAppsStatus();
         });
 
         // Reset a specific tool cleanly when exiting back to dashboard
@@ -1658,6 +1699,8 @@
             if (ttBar) ttBar.style.width = '0%';
             if (ttPct) ttPct.innerText = '0%';
 
+            ttCurrentData = null;
+            ttCaptionExpanded = false;
             calcVal = '';
             updateUnitOptions();
             renderQrTypeFields();
@@ -2582,8 +2625,10 @@
             document.getElementById('passOut').value = res;
         }
 
-        // --- TikTok Downloader Logic ---
+        // --- TikTok Downloader Logic with See More Caption ---
         let ttCurrentData = null;
+        let ttCaptionExpanded = false;
+        const TT_CAPTION_LIMIT = 110;
 
         function toggleTtClearBtn() {
             const inp = document.getElementById('ttUrl');
@@ -2603,6 +2648,7 @@
 
         function resetTikTokDownloaderForAnother() {
             ttCurrentData = null;
+            ttCaptionExpanded = false;
             const inp = document.getElementById('ttUrl');
             const resDiv = document.getElementById('ttResult');
             const progBox = document.getElementById('ttProgressBox');
@@ -2625,6 +2671,37 @@
             if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
             if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
             return n.toString();
+        }
+
+        function escapeHtmlText(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function renderTtCaptionHtml(rawTitle) {
+            const cleanTitle = String(rawTitle || 'TikTok Media').trim();
+            const isLong = cleanTitle.length > TT_CAPTION_LIMIT;
+            const shownText = (!isLong || ttCaptionExpanded)
+                ? cleanTitle
+                : cleanTitle.slice(0, TT_CAPTION_LIMIT).trimEnd() + '...';
+
+            let html = `<div class="tt-caption-text">${escapeHtmlText(shownText)}</div>`;
+            if (isLong) {
+                const btnLabel = ttCaptionExpanded ? 'See less' : 'See more';
+                html += `<button type="button" class="tt-see-more-btn" onclick="toggleTtCaption()">${btnLabel}</button>`;
+            }
+            return html;
+        }
+
+        function toggleTtCaption() {
+            ttCaptionExpanded = !ttCaptionExpanded;
+            const capWrap = document.getElementById('ttCaptionWrap');
+            if (capWrap && ttCurrentData) {
+                capWrap.innerHTML = renderTtCaptionHtml(ttCurrentData.title || 'TikTok Media');
+            }
         }
 
         function toggleAllTtPhotos(masterCheckbox) {
@@ -2675,6 +2752,7 @@
                 return;
             }
 
+            ttCaptionExpanded = false;
             resDiv.style.display = "none";
             resDiv.innerHTML = "";
             progBox.style.display = "block";
@@ -2729,10 +2807,10 @@
                     let html = `
                         <div class="tt-meta-card">
                             <div class="tt-author-row">
-                                ${cover ? `<img src="${cover}" class="tt-cover-thumb" alt="Cover">` : ''}
+                                ${cover ? `<img src="${escapeHtmlText(cover)}" class="tt-cover-thumb" alt="Cover">` : ''}
                                 <div style="flex:1; min-width:0;">
-                                    <div style="font-size:0.88rem; font-weight:700; color:var(--text-main); margin-bottom:4px; word-break:break-word;">${title.replace(/</g, '&lt;')}</div>
-                                    <div style="font-size:0.78rem; color:var(--text-sub);">${nickname.replace(/</g, '&lt;')} (@${uniqueId.replace(/</g, '&lt;')})</div>
+                                    <div id="ttCaptionWrap">${renderTtCaptionHtml(title)}</div>
+                                    <div style="font-size:0.78rem; color:var(--text-sub);">${escapeHtmlText(nickname)} (@${escapeHtmlText(uniqueId)})</div>
                                 </div>
                             </div>
                             <div class="tt-stats-grid">
@@ -2771,16 +2849,16 @@
                             const num = idx + 1;
                             html += `
                                 <div class="tt-photo-item">
-                                    <input type="checkbox" class="tt-photo-check" data-url="${imgUrl}" data-num="${num}" checked onchange="updateSelectedTtPhotoButton()">
-                                    <img src="${imgUrl}" alt="Photo ${num}">
-                                    <button class="btn btn-primary-light" style="padding:8px; font-size:0.75rem;" onclick="directDownloadBlob('${imgUrl}', 'TikTok-Photo-${num}.jpg')">Download Photo ${num}</button>
+                                    <input type="checkbox" class="tt-photo-check" data-url="${escapeHtmlText(imgUrl)}" data-num="${num}" checked onchange="updateSelectedTtPhotoButton()">
+                                    <img src="${escapeHtmlText(imgUrl)}" alt="Photo ${num}">
+                                    <button class="btn btn-primary-light" style="padding:8px; font-size:0.75rem;" onclick="directDownloadBlob('${escapeHtmlText(imgUrl)}', 'TikTok-Photo-${num}.jpg')">Download Photo ${num}</button>
                                 </div>
                             `;
                         });
                         html += `</div>`;
                     } else if (stdVideoUrl) {
                         html += `
-                            <video controls src="${stdVideoUrl}" style="width:100%; border-radius:12px; margin-bottom:14px;"></video>
+                            <video controls src="${escapeHtmlText(stdVideoUrl)}" style="width:100%; border-radius:12px; margin-bottom:14px;"></video>
                         `;
                     }
 
@@ -2791,19 +2869,19 @@
                     }
 
                     if (hdVideoUrl) {
-                        html += `<button class="btn ${!isSlideshow ? 'btn-primary-light' : ''}" style="margin-bottom:8px;" onclick="directDownloadBlob('${hdVideoUrl}', 'TikTok-HD-No-Watermark.mp4')">Download HD Video (No Watermark)</button>`;
+                        html += `<button class="btn ${!isSlideshow ? 'btn-primary-light' : ''}" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(hdVideoUrl)}', 'TikTok-HD-No-Watermark.mp4')">Download HD Video (No Watermark)</button>`;
                     }
 
                     if (stdVideoUrl) {
-                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${stdVideoUrl}', 'TikTok-Standard-No-Watermark.mp4')">Download Standard Video (No Watermark)</button>`;
+                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(stdVideoUrl)}', 'TikTok-Standard-No-Watermark.mp4')">Download Standard Video (No Watermark)</button>`;
                     }
 
                     if (wmVideoUrl) {
-                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${wmVideoUrl}', 'TikTok-Watermark.mp4')">Download Watermark Video</button>`;
+                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(wmVideoUrl)}', 'TikTok-Watermark.mp4')">Download Watermark Video</button>`;
                     }
 
                     if (audioUrl) {
-                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${audioUrl}', 'TikTok-Audio.mp3')">Download Audio (MP3 / Sound)</button>`;
+                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(audioUrl)}', 'TikTok-Audio.mp3')">Download Audio (MP3 / Sound)</button>`;
                     }
 
                     html += `<button class="btn" style="margin-top:4px;" onclick="resetTikTokDownloaderForAnother()">Download Another Video</button>`;
