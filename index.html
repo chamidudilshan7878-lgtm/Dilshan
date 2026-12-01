@@ -252,6 +252,24 @@
             line-height: 1.2;
         }
 
+        /* Install App Button */
+        .install-app-btn {
+            display: none;
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 18px;
+            background: var(--text-main);
+            color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 0.88rem;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
         /* Video Feature Box */
         .feature-box {
             width: 100%;
@@ -340,6 +358,17 @@
         .btn:hover {
             background: var(--btn-hover);
             border-color: #888;
+        }
+
+        .btn-primary-light {
+            background: var(--text-main);
+            color: var(--bg-color);
+            border-color: var(--text-main);
+        }
+
+        .btn-primary-light:hover {
+            opacity: 0.92;
+            background: var(--text-main);
         }
 
         .btn-back {
@@ -454,6 +483,142 @@
             margin: 10px 0;
         }
 
+        /* TikTok Downloader Styles */
+        .tt-input-wrap {
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .tt-input-wrap input {
+            padding-right: 40px;
+            margin-bottom: 0;
+            background: #eaeaea;
+            color: #111111;
+            font-weight: 600;
+        }
+
+        .tt-clear-btn {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: #222222;
+            color: #ffffff;
+            font-size: 0.8rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tt-progress-wrap {
+            width: 100%;
+            height: 8px;
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .tt-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: var(--text-main);
+            transition: width 0.25s ease;
+        }
+
+        .tt-meta-card {
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 14px;
+            text-align: left;
+            margin-bottom: 16px;
+        }
+
+        .tt-author-row {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .tt-cover-thumb {
+            width: 72px;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            flex-shrink: 0;
+        }
+
+        .tt-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-top: 10px;
+        }
+
+        .tt-stat-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 8px 4px;
+            text-align: center;
+        }
+
+        .tt-stat-num {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .tt-stat-lbl {
+            font-size: 0.65rem;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .tt-photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 12px 0 16px 0;
+        }
+
+        .tt-photo-item {
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 8px;
+            position: relative;
+            text-align: center;
+        }
+
+        .tt-photo-item img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin: 0 0 8px 0;
+        }
+
+        .tt-photo-check {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            width: 20px;
+            height: 20px;
+            margin: 0;
+            cursor: pointer;
+            accent-color: #111111;
+        }
+
         /* Floating Audio Controller */
         .floating-audio {
             position: fixed;
@@ -559,6 +724,9 @@
                 <h1>DILSHAN ALL IN ONE</h1>
             </header>
 
+            <!-- Smart App Install Button (Hidden when installed) -->
+            <button id="installAppBtn" class="install-app-btn" onclick="installPwaApp()">📲 INSTALL APP</button>
+
             <!-- Video Feature Container -->
             <div class="feature-box">
                 <video id="featureVideo" src="https://github.com/chamidudilshan7878-lgtm/Dilshan/raw/refs/heads/main/video.mp4" autoplay loop muted playsinline></video>
@@ -612,7 +780,6 @@
             <div class="section-title" id="toolsSectionTitle">🛠️ UTILITY TOOLS & GENERATORS</div>
             
             <div id="toolsListContainer">
-                <!-- NEW MP4 TO MP3 CONVERTER TOOL CARD -->
                 <div class="card tool-item">
                     <h3>🎧 MP4 to MP3 Audio Converter</h3>
                     <p>Convert MP4 video files or video links into high-quality MP3 audio and download instantly</p>
@@ -728,8 +895,8 @@
                 </div>
 
                 <div class="card tool-item">
-                    <h3>Custom QR Generator</h3>
-                    <p>Create Custom Color QR Codes</p>
+                    <h3>Advanced QR Generator</h3>
+                    <p>Create QR Codes for URL, Text, Wi-Fi, vCard & Custom Colors</p>
                     <button class="btn" onclick="openToolDashboard('qrTool')">OPEN GENERATOR</button>
                 </div>
 
@@ -752,8 +919,8 @@
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎵 Media / TikTok Downloader</h3>
-                    <p>Direct Download Videos & Photos</p>
+                    <h3>🎵 TikTok Downloader</h3>
+                    <p>Download TikTok Videos (HD / No Watermark), Slideshow Photos & MP3 Audio</p>
                     <button class="btn" onclick="openToolDashboard('dlTool')">OPEN DOWNLOADER</button>
                 </div>
 
@@ -1122,14 +1289,44 @@
             </div>
         </div>
 
+        <!-- ADVANCED QR GENERATOR -->
         <div id="qrTool" class="tool-dashboard-view">
             <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
             <div class="card">
-                <h3>Custom QR Generator</h3>
-                <input type="text" id="qrText" placeholder="Enter URL or Text">
-                <label style="font-size:0.75rem; color:var(--text-sub);">QR Foreground Color:</label>
-                <input type="color" id="qrColor" value="#ffffff">
-                <button class="btn" onclick="genQR()">GENERATE QR</button>
+                <h3>⚡ Advanced QR Code Generator</h3>
+                <p>Choose QR code type, enter content, customize colors & generate:</p>
+
+                <label style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:4px;">1. Choose QR Code Type:</label>
+                <select id="qrTypeSelect" onchange="renderQrTypeFields()">
+                    <option value="url">🌐 Website URL</option>
+                    <option value="text">📝 Simple Text</option>
+                    <option value="wifi">📶 Wi-Fi Network</option>
+                    <option value="vcard">👤 vCard / Contact</option>
+                    <option value="social">📱 Social Media Link</option>
+                    <option value="app">📲 App Store / Play Link</option>
+                </select>
+
+                <div id="qrDynamicInputs"></div>
+
+                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:6px;">
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-sub);">QR Foreground:</label>
+                        <input type="color" id="qrColor" value="#ffffff" style="height:42px; padding:4px;">
+                    </div>
+                    <div>
+                        <label style="font-size:0.75rem; color:var(--text-sub);">QR Background:</label>
+                        <input type="color" id="qrBgColor" value="#0a0a0a" style="height:42px; padding:4px;">
+                    </div>
+                </div>
+
+                <label style="font-size:0.75rem; color:var(--text-sub);">QR Size:</label>
+                <select id="qrSizeSelect">
+                    <option value="180x180">Small (180x180)</option>
+                    <option value="260x260" selected>Medium (260x260)</option>
+                    <option value="360x360">Large (360x360)</option>
+                </select>
+
+                <button class="btn btn-primary-light" onclick="genQR()">GENERATE QR CODE</button>
                 <div id="qrResult" class="res-output" style="display:none;"></div>
             </div>
         </div>
@@ -1139,7 +1336,7 @@
             <div class="card">
                 <h3>📷 Live & File QR Scanner</h3>
                 <button class="btn" onclick="startCameraScan()" style="margin-bottom:10px;">📹 START CAMERA SCAN</button>
-                <video id="camVideo" style="display:none; width:100%; border-radius:8px; border:1px solid var(--border-color);" autoplay></video>
+                <video id="camVideo" style="display:none; width:100%; border-radius:8px; border:1px solid var(--border-color);" autoplay playsinline></video>
                 <input type="file" id="qrInputFile" accept="image/*" onchange="scanQRImage(event)" style="margin-top:10px;">
                 <div id="qrScanResult" class="res-output" style="display:none;"></div>
             </div>
@@ -1169,13 +1366,39 @@
             </div>
         </div>
 
+        <!-- ADVANCED TIKTOK DOWNLOADER -->
         <div id="dlTool" class="tool-dashboard-view">
             <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
-            <div class="card">
-                <h3>🎵 Media / TikTok Downloader</h3>
-                <input type="text" id="ttUrl" placeholder="Paste TikTok Link here...">
-                <button class="btn" onclick="fetchTikTokMedia()">FETCH MEDIA</button>
+            <div class="card" style="text-align:center;">
+                <div style="width:64px; height:64px; margin:0 auto 12px auto; border-radius:16px; background:var(--inner-box); border:1px solid var(--border-color); display:flex; align-items:center; justify-content:center; font-size:1.8rem;">
+                    ⬇️
+                </div>
+                <h3 style="justify-content:center; font-size:1.35rem; font-weight:900; letter-spacing:0.5px;">TIKTOK DOWNLOADER</h3>
+                <p style="margin-bottom:16px;">Download TikTok Videos (HD / No Watermark), Slideshow Photos & MP3 Audio</p>
+
+                <div class="tt-input-wrap">
+                    <input type="text" id="ttUrl" placeholder="https://vt.tiktok.com/..." oninput="toggleTtClearBtn()">
+                    <button type="button" id="ttClearBtn" class="tt-clear-btn" onclick="clearTtInput()" style="display:none;">✕</button>
+                </div>
+
+                <button id="ttFetchBtn" class="btn btn-primary-light" onclick="fetchTikTokMedia()">Download Now</button>
+
+                <div id="ttProgressBox" style="display:none;">
+                    <div class="tt-progress-wrap">
+                        <div id="ttProgressBar" class="tt-progress-bar"></div>
+                    </div>
+                    <div id="ttProgressLabel" style="display:flex; justify-content:space-between; font-size:0.75rem; color:var(--text-sub); margin-top:6px;">
+                        <span id="ttStatusText">Fetching TikTok details...</span>
+                        <span id="ttPercentText">0%</span>
+                    </div>
+                </div>
+
                 <div id="ttResult" class="res-output" style="display:none;"></div>
+
+                <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border-color); font-size:0.78rem; color:var(--text-sub);">
+                    <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">Powered By Dilshan</div>
+                    <a href="https://t.me/DILSHAN7878" target="_blank" style="color:var(--text-sub); text-decoration:none;">Contact Owner</a>
+                </div>
             </div>
         </div>
 
@@ -1236,6 +1459,66 @@
                     .then(reg => console.log('Service Worker registered!'))
                     .catch(err => console.log('Service Worker failed:', err));
             });
+        }
+
+        // Smart App Install Button State (Hides when installed, shows when uninstalled)
+        let deferredInstallPrompt = null;
+        const installAppBtn = document.getElementById('installAppBtn');
+
+        function isAppInstalled() {
+            const standaloneDisplay = window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches;
+            const iosStandalone = window.navigator.standalone === true;
+            const localFlag = localStorage.getItem('pwa_app_installed') === 'true';
+            return standaloneDisplay || iosStandalone || localFlag;
+        }
+
+        function refreshInstallButtonVisibility() {
+            if (!installAppBtn) return;
+            if (isAppInstalled()) {
+                installAppBtn.style.display = 'none';
+            } else if (deferredInstallPrompt) {
+                installAppBtn.style.display = 'block';
+            } else {
+                installAppBtn.style.display = 'block';
+            }
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            localStorage.removeItem('pwa_app_installed');
+            refreshInstallButtonVisibility();
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            localStorage.setItem('pwa_app_installed', 'true');
+            refreshInstallButtonVisibility();
+        });
+
+        async function installPwaApp() {
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const choiceResult = await deferredInstallPrompt.userChoice;
+                if (choiceResult.outcome === 'accepted') {
+                    localStorage.setItem('pwa_app_installed', 'true');
+                    deferredInstallPrompt = null;
+                    refreshInstallButtonVisibility();
+                }
+            } else {
+                alert("To install this app: open your browser menu (⋮) and tap 'Install app' or 'Add to Home screen'.");
+            }
+        }
+
+        if (navigator.getInstalledRelatedApps) {
+            navigator.getInstalledRelatedApps().then(apps => {
+                if (apps && apps.length > 0) {
+                    localStorage.setItem('pwa_app_installed', 'true');
+                } else {
+                    localStorage.removeItem('pwa_app_installed');
+                }
+                refreshInstallButtonVisibility();
+            }).catch(() => refreshInstallButtonVisibility());
         }
 
         // Auto-recover video if it gets stuck / pauses unexpectedly
@@ -1305,18 +1588,102 @@
             }
             updateUnitOptions();
             fetchLiveRates();
+            renderQrTypeFields();
+            refreshInstallButtonVisibility();
         });
+
+        // Reset a specific tool cleanly when exiting back to dashboard
+        function resetToolState(toolId) {
+            const view = document.getElementById(toolId);
+            if (!view) return;
+
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+
+            const camVideo = document.getElementById('camVideo');
+            if (camVideo && camVideo.srcObject) {
+                camVideo.srcObject.getTracks().forEach(track => track.stop());
+                camVideo.srcObject = null;
+                camVideo.style.display = 'none';
+            }
+
+            view.querySelectorAll('video, audio').forEach(media => {
+                media.pause();
+                media.removeAttribute('src');
+                media.load();
+            });
+
+            view.querySelectorAll('input[type="text"], input[type="email"], input[type="file"], textarea').forEach(el => {
+                if (el.id === 'passPrefix') {
+                    el.value = 'Dilshan#';
+                } else {
+                    el.value = '';
+                }
+            });
+
+            view.querySelectorAll('input[type="number"]').forEach(el => {
+                if (el.id === 'currAmount') el.value = '1';
+                else if (el.id === 'passLen') el.value = '12';
+                else el.value = '';
+            });
+
+            view.querySelectorAll('select').forEach(sel => {
+                sel.selectedIndex = 0;
+            });
+
+            view.querySelectorAll('.res-output').forEach(res => {
+                if (res.id === 'currResult') {
+                    convertLiveCurrency();
+                } else if (res.id === 'colorValuesOut') {
+                    res.innerHTML = 'HEX: #00ff66<br>RGB: rgb(0, 255, 102)';
+                } else {
+                    res.innerHTML = '';
+                    res.style.display = 'none';
+                }
+            });
+
+            const tvBox = document.getElementById('tvTranslatedBox');
+            const tvTxt = document.getElementById('tvTranslatedText');
+            if (tvBox) tvBox.style.display = 'none';
+            if (tvTxt) tvTxt.innerText = '';
+
+            const counterStats = document.getElementById('counterStats');
+            if (counterStats) counterStats.innerText = 'Words: 0 | Characters: 0 | Lines: 0';
+
+            const ttProg = document.getElementById('ttProgressBox');
+            const ttBar = document.getElementById('ttProgressBar');
+            const ttPct = document.getElementById('ttPercentText');
+            if (ttProg) ttProg.style.display = 'none';
+            if (ttBar) ttBar.style.width = '0%';
+            if (ttPct) ttPct.innerText = '0%';
+
+            calcVal = '';
+            updateUnitOptions();
+            renderQrTypeFields();
+            toggleTtClearBtn();
+        }
 
         // Navigation Routing
         function openToolDashboard(toolId) {
             document.getElementById('mainHubDashboard').style.display = 'none';
             document.querySelectorAll('.tool-dashboard-view').forEach(view => view.style.display = 'none');
-            document.getElementById(toolId).style.display = 'block';
+            const targetView = document.getElementById(toolId);
+            if (targetView) {
+                targetView.style.display = 'block';
+                if (toolId === 'currencyTool') convertLiveCurrency();
+                if (toolId === 'qrTool') renderQrTypeFields();
+            }
             window.scrollTo(0, 0);
         }
 
         function closeToolDashboard() {
-            document.querySelectorAll('.tool-dashboard-view').forEach(view => view.style.display = 'none');
+            document.querySelectorAll('.tool-dashboard-view').forEach(view => {
+                if (view.style.display === 'block') {
+                    resetToolState(view.id);
+                }
+                view.style.display = 'none';
+            });
             document.getElementById('mainHubDashboard').style.display = 'block';
             window.scrollTo(0, 0);
         }
@@ -2019,6 +2386,14 @@
                 a.href = blobUrl; a.download = filename;
                 document.body.appendChild(a); a.click(); document.body.removeChild(a);
                 window.URL.revokeObjectURL(blobUrl);
+            }).catch(() => {
+                let a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.target = '_blank';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
             });
         }
 
@@ -2032,14 +2407,102 @@
             window.location.href = `mailto:support@whatsapp.com?subject=Unban Appeal for ${num}&body=${encodeURIComponent(body)}`;
         }
 
+        // --- Advanced QR Generator Logic ---
+        function renderQrTypeFields() {
+            const type = document.getElementById('qrTypeSelect').value;
+            const container = document.getElementById('qrDynamicInputs');
+            if (!container) return;
+
+            if (type === 'url') {
+                container.innerHTML = `<input type="text" id="qrUrlVal" placeholder="https://example.com">`;
+            } else if (type === 'text') {
+                container.innerHTML = `<textarea id="qrTextVal" placeholder="Enter your text or message..." style="height:75px;"></textarea>`;
+            } else if (type === 'wifi') {
+                container.innerHTML = `
+                    <input type="text" id="qrWifiSsid" placeholder="Wi-Fi Network Name (SSID)">
+                    <input type="text" id="qrWifiPass" placeholder="Wi-Fi Password">
+                    <select id="qrWifiEnc">
+                        <option value="WPA">WPA / WPA2</option>
+                        <option value="WEP">WEP</option>
+                        <option value="nopass">No Password</option>
+                    </select>
+                `;
+            } else if (type === 'vcard') {
+                container.innerHTML = `
+                    <input type="text" id="qrVcardName" placeholder="Full Name">
+                    <input type="text" id="qrVcardPhone" placeholder="Phone Number (+947...)">
+                    <input type="email" id="qrVcardEmail" placeholder="Email Address">
+                    <input type="text" id="qrVcardOrg" placeholder="Company / Organization">
+                `;
+            } else if (type === 'social') {
+                container.innerHTML = `
+                    <select id="qrSocialPlatform">
+                        <option value="TikTok">TikTok Profile / Video</option>
+                        <option value="YouTube">YouTube Channel / Video</option>
+                        <option value="Facebook">Facebook Page / Profile</option>
+                        <option value="Instagram">Instagram Profile</option>
+                        <option value="Telegram">Telegram Link</option>
+                    </select>
+                    <input type="text" id="qrSocialLink" placeholder="Paste social profile or post URL...">
+                `;
+            } else if (type === 'app') {
+                container.innerHTML = `
+                    <input type="text" id="qrAppTitle" placeholder="App Name (Optional)">
+                    <input type="text" id="qrAppLink" placeholder="Google Play / App Store / APK URL">
+                `;
+            }
+        }
+
+        function buildQrPayload() {
+            const type = document.getElementById('qrTypeSelect').value;
+            if (type === 'url') {
+                return document.getElementById('qrUrlVal').value.trim();
+            } else if (type === 'text') {
+                return document.getElementById('qrTextVal').value.trim();
+            } else if (type === 'wifi') {
+                const ssid = document.getElementById('qrWifiSsid').value.trim();
+                const pass = document.getElementById('qrWifiPass').value;
+                const enc = document.getElementById('qrWifiEnc').value;
+                if (!ssid) return '';
+                return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
+            } else if (type === 'vcard') {
+                const name = document.getElementById('qrVcardName').value.trim();
+                const phone = document.getElementById('qrVcardPhone').value.trim();
+                const email = document.getElementById('qrVcardEmail').value.trim();
+                const org = document.getElementById('qrVcardOrg').value.trim();
+                if (!name && !phone && !email) return '';
+                return `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nORG:${org}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;
+            } else if (type === 'social') {
+                return document.getElementById('qrSocialLink').value.trim();
+            } else if (type === 'app') {
+                return document.getElementById('qrAppLink').value.trim();
+            }
+            return '';
+        }
+
         function genQR() {
-            let txt = document.getElementById('qrText').value;
-            let col = document.getElementById('qrColor').value.replace('#','');
-            let resDiv = document.getElementById('qrResult');
-            if(!txt) { alert("Enter URL or Text!"); return; }
+            const payload = buildQrPayload();
+            const col = document.getElementById('qrColor').value.replace('#', '');
+            const bgCol = document.getElementById('qrBgColor').value.replace('#', '');
+            const size = document.getElementById('qrSizeSelect').value;
+            const typeLabel = document.getElementById('qrTypeSelect').options[document.getElementById('qrTypeSelect').selectedIndex].text;
+            const resDiv = document.getElementById('qrResult');
+
+            if (!payload) {
+                alert("Please fill in the required QR details!");
+                return;
+            }
+
             resDiv.style.display = "block";
-            let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(txt)}&color=${col}&bgcolor=0a0a0a`;
-            resDiv.innerHTML = `<img src="${qrUrl}"><br><button class="btn" onclick="directDownloadBlob('${qrUrl}', 'QR.png')">⬇️ Download QR</button><button class="btn btn-danger" onclick="clearResult('qrResult')">🗑️ Delete</button>`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}&data=${encodeURIComponent(payload)}&color=${col}&bgcolor=${bgCol}`;
+            resDiv.innerHTML = `
+                <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:6px;">Type: <b>${typeLabel}</b></div>
+                <img src="${qrUrl}" alt="Generated QR">
+                <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:10px; max-height:60px; overflow:auto;">${payload.replace(/</g, '&lt;')}</div>
+                <button class="btn" onclick="directDownloadBlob('${qrUrl}', 'Dilshan-QR.png')">⬇️ DOWNLOAD QR</button>
+                <button class="btn" style="margin-top:8px;" onclick="copyToClipboard(${JSON.stringify(payload)})">📋 COPY QR DATA</button>
+                <button class="btn btn-danger" onclick="clearResult('qrResult')">🗑️ Delete</button>
+            `;
         }
 
         function scanQRImage(event) {
@@ -2058,7 +2521,7 @@
                     let imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
                     let code = jsQR(imgData.data, imgData.width, imgData.height);
                     if(code) {
-                        resDiv.innerHTML = `<b>Scanned Result:</b><p style="margin:8px 0;">${code.data}</p><button class="btn" onclick="copyToClipboard('${code.data}')">📋 Copy</button><button class="btn btn-danger" onclick="clearResult('qrScanResult')">🗑️ Delete</button>`;
+                        resDiv.innerHTML = `<b>Scanned Result:</b><p style="margin:8px 0;">${code.data}</p><button class="btn" onclick="copyToClipboard(${JSON.stringify(code.data)})">📋 Copy</button><button class="btn btn-danger" onclick="clearResult('qrScanResult')">🗑️ Delete</button>`;
                     } else {
                         resDiv.innerHTML = `<span style="color:#ff4444;">No QR detected!</span><button class="btn btn-danger" onclick="clearResult('qrScanResult')">🗑️ Delete</button>`;
                     }
@@ -2077,6 +2540,7 @@
                 requestAnimationFrame(tick);
             }).catch(() => resDiv.innerHTML = "Camera Error!");
             function tick() {
+                if (!video.srcObject) return;
                 if (video.readyState === video.HAVE_ENOUGH_DATA) {
                     let cvs = document.createElement('canvas');
                     cvs.width = video.videoWidth; cvs.height = video.videoHeight;
@@ -2085,7 +2549,7 @@
                     let imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
                     let code = jsQR(imgData.data, imgData.width, imgData.height);
                     if (code) {
-                        resDiv.innerHTML = `<b>Result:</b><p>${code.data}</p><button class="btn" onclick="copyToClipboard('${code.data}')">📋 Copy</button>`;
+                        resDiv.innerHTML = `<b>Result:</b><p>${code.data}</p><button class="btn" onclick="copyToClipboard(${JSON.stringify(code.data)})">📋 Copy</button>`;
                         return;
                     }
                 }
@@ -2118,24 +2582,248 @@
             document.getElementById('passOut').value = res;
         }
 
+        // --- TikTok Downloader Logic ---
+        let ttCurrentData = null;
+
+        function toggleTtClearBtn() {
+            const inp = document.getElementById('ttUrl');
+            const btn = document.getElementById('ttClearBtn');
+            if (!inp || !btn) return;
+            btn.style.display = inp.value.trim().length > 0 ? 'flex' : 'none';
+        }
+
+        function clearTtInput() {
+            const inp = document.getElementById('ttUrl');
+            if (inp) {
+                inp.value = '';
+                inp.focus();
+            }
+            toggleTtClearBtn();
+        }
+
+        function resetTikTokDownloaderForAnother() {
+            ttCurrentData = null;
+            const inp = document.getElementById('ttUrl');
+            const resDiv = document.getElementById('ttResult');
+            const progBox = document.getElementById('ttProgressBox');
+            const progBar = document.getElementById('ttProgressBar');
+            const pctTxt = document.getElementById('ttPercentText');
+            if (inp) inp.value = '';
+            toggleTtClearBtn();
+            if (progBox) progBox.style.display = 'none';
+            if (progBar) progBar.style.width = '0%';
+            if (pctTxt) pctTxt.innerText = '0%';
+            if (resDiv) {
+                resDiv.innerHTML = '';
+                resDiv.style.display = 'none';
+            }
+            if (inp) inp.focus();
+        }
+
+        function formatCompactCount(num) {
+            const n = Number(num) || 0;
+            if (n >= 1000000) return (n / 1000000).toFixed(1).replace(/\.0$/, '') + 'M';
+            if (n >= 1000) return (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K';
+            return n.toString();
+        }
+
+        function toggleAllTtPhotos(masterCheckbox) {
+            const checks = document.querySelectorAll('.tt-photo-check');
+            checks.forEach(ch => ch.checked = masterCheckbox.checked);
+            updateSelectedTtPhotoButton();
+        }
+
+        function updateSelectedTtPhotoButton() {
+            const checks = Array.from(document.querySelectorAll('.tt-photo-check'));
+            const selectedCount = checks.filter(ch => ch.checked).length;
+            const selectAllCb = document.getElementById('ttSelectAllPhotos');
+            if (selectAllCb) {
+                selectAllCb.checked = checks.length > 0 && selectedCount === checks.length;
+            }
+            const btn = document.getElementById('ttDownloadSelectedBtn');
+            if (btn) {
+                btn.innerText = `Download All Selected Photos (${selectedCount})`;
+            }
+        }
+
+        function downloadSelectedTtPhotos() {
+            const checks = Array.from(document.querySelectorAll('.tt-photo-check')).filter(ch => ch.checked);
+            if (!checks.length) {
+                alert("Please select at least one photo!");
+                return;
+            }
+            checks.forEach((ch, idx) => {
+                const url = ch.getAttribute('data-url');
+                const photoNum = ch.getAttribute('data-num') || (idx + 1);
+                setTimeout(() => {
+                    directDownloadBlob(url, `TikTok-Photo-${photoNum}.jpg`);
+                }, idx * 350);
+            });
+        }
+
         async function fetchTikTokMedia() {
-            let url = document.getElementById('ttUrl').value;
-            let resDiv = document.getElementById('ttResult');
-            if(!url) { alert("Paste TikTok link!"); return; }
-            resDiv.style.display = "block"; resDiv.innerHTML = "Connecting...";
+            const url = document.getElementById('ttUrl').value.trim();
+            const resDiv = document.getElementById('ttResult');
+            const progBox = document.getElementById('ttProgressBox');
+            const progBar = document.getElementById('ttProgressBar');
+            const statusTxt = document.getElementById('ttStatusText');
+            const pctTxt = document.getElementById('ttPercentText');
+            const fetchBtn = document.getElementById('ttFetchBtn');
+
+            if (!url) {
+                alert("Paste TikTok link!");
+                return;
+            }
+
+            resDiv.style.display = "none";
+            resDiv.innerHTML = "";
+            progBox.style.display = "block";
+            fetchBtn.disabled = true;
+            fetchBtn.innerText = "Fetching...";
+
+            let pct = 15;
+            progBar.style.width = pct + "%";
+            pctTxt.innerText = pct + "%";
+            statusTxt.innerText = "Fetching TikTok details...";
+
+            const timer = setInterval(() => {
+                if (pct < 85) {
+                    pct += 15;
+                    progBar.style.width = pct + "%";
+                    pctTxt.innerText = pct + "%";
+                    statusTxt.innerText = "Fetching media details...";
+                }
+            }, 220);
+
             try {
-                let resp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`);
-                let data = await resp.json();
-                if(data.code === 0) {
-                    let html = `<p>${data.data.title || 'TikTok Media'}</p>`;
-                    if(data.data.play) {
-                        html += `<video controls src="${data.data.play}" style="width:100%; border-radius:8px; margin:8px 0;"></video>`;
-                        html += `<button class="btn" onclick="directDownloadBlob('${data.data.play}', 'video.mp4')">⬇️ Download Video</button>`;
+                const resp = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(url)}`);
+                const data = await resp.json();
+                clearInterval(timer);
+
+                if (data.code === 0 && data.data) {
+                    progBar.style.width = "100%";
+                    pctTxt.innerText = "100%";
+                    statusTxt.innerText = "Media ready!";
+
+                    const info = data.data;
+                    ttCurrentData = info;
+
+                    const author = info.author || {};
+                    const nickname = author.nickname || "TikTok Creator";
+                    const uniqueId = author.unique_id || "creator";
+                    const title = info.title || "TikTok Media";
+                    const cover = info.cover || info.origin_cover || "";
+                    const views = formatCompactCount(info.play_count);
+                    const likes = formatCompactCount(info.digg_count);
+                    const comments = formatCompactCount(info.comment_count);
+                    const shares = formatCompactCount(info.share_count);
+
+                    const images = Array.isArray(info.images) ? info.images : [];
+                    const isSlideshow = images.length > 0;
+
+                    const hdVideoUrl = info.hdplay || info.play || "";
+                    const stdVideoUrl = info.play || "";
+                    const wmVideoUrl = info.wmplay || stdVideoUrl;
+                    const audioUrl = info.music || info.music_info?.play || "";
+
+                    let html = `
+                        <div class="tt-meta-card">
+                            <div class="tt-author-row">
+                                ${cover ? `<img src="${cover}" class="tt-cover-thumb" alt="Cover">` : ''}
+                                <div style="flex:1; min-width:0;">
+                                    <div style="font-size:0.88rem; font-weight:700; color:var(--text-main); margin-bottom:4px; word-break:break-word;">${title.replace(/</g, '&lt;')}</div>
+                                    <div style="font-size:0.78rem; color:var(--text-sub);">${nickname.replace(/</g, '&lt;')} (@${uniqueId.replace(/</g, '&lt;')})</div>
+                                </div>
+                            </div>
+                            <div class="tt-stats-grid">
+                                <div class="tt-stat-box">
+                                    <div class="tt-stat-num">${views}</div>
+                                    <div class="tt-stat-lbl">Views</div>
+                                </div>
+                                <div class="tt-stat-box">
+                                    <div class="tt-stat-num">${likes}</div>
+                                    <div class="tt-stat-lbl">Likes</div>
+                                </div>
+                                <div class="tt-stat-box">
+                                    <div class="tt-stat-num">${comments}</div>
+                                    <div class="tt-stat-lbl">Comments</div>
+                                </div>
+                                <div class="tt-stat-box">
+                                    <div class="tt-stat-num">${shares}</div>
+                                    <div class="tt-stat-lbl">Shares</div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    if (isSlideshow) {
+                        html += `
+                            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:0.78rem; font-weight:800; letter-spacing:0.5px;">
+                                <span>TIKTOK PHOTOS FOUND (${images.length})</span>
+                                <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                                    <input type="checkbox" id="ttSelectAllPhotos" checked onchange="toggleAllTtPhotos(this)" style="width:16px; height:16px; margin:0;">
+                                    <span>Select All Photos</span>
+                                </label>
+                            </div>
+                            <div class="tt-photo-grid">
+                        `;
+                        images.forEach((imgUrl, idx) => {
+                            const num = idx + 1;
+                            html += `
+                                <div class="tt-photo-item">
+                                    <input type="checkbox" class="tt-photo-check" data-url="${imgUrl}" data-num="${num}" checked onchange="updateSelectedTtPhotoButton()">
+                                    <img src="${imgUrl}" alt="Photo ${num}">
+                                    <button class="btn btn-primary-light" style="padding:8px; font-size:0.75rem;" onclick="directDownloadBlob('${imgUrl}', 'TikTok-Photo-${num}.jpg')">Download Photo ${num}</button>
+                                </div>
+                            `;
+                        });
+                        html += `</div>`;
+                    } else if (stdVideoUrl) {
+                        html += `
+                            <video controls src="${stdVideoUrl}" style="width:100%; border-radius:12px; margin-bottom:14px;"></video>
+                        `;
                     }
-                    html += `<button class="btn btn-danger" onclick="clearResult('ttResult')">🗑️ Delete</button>`;
+
+                    html += `<div style="font-size:0.75rem; font-weight:800; letter-spacing:0.6px; color:var(--text-sub); margin-bottom:10px; text-align:left;">SELECT QUALITY TO DOWNLOAD:</div>`;
+
+                    if (isSlideshow) {
+                        html += `<button id="ttDownloadSelectedBtn" class="btn btn-primary-light" style="margin-bottom:8px;" onclick="downloadSelectedTtPhotos()">Download All Selected Photos (${images.length})</button>`;
+                    }
+
+                    if (hdVideoUrl) {
+                        html += `<button class="btn ${!isSlideshow ? 'btn-primary-light' : ''}" style="margin-bottom:8px;" onclick="directDownloadBlob('${hdVideoUrl}', 'TikTok-HD-No-Watermark.mp4')">Download HD Video (No Watermark)</button>`;
+                    }
+
+                    if (stdVideoUrl) {
+                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${stdVideoUrl}', 'TikTok-Standard-No-Watermark.mp4')">Download Standard Video (No Watermark)</button>`;
+                    }
+
+                    if (wmVideoUrl) {
+                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${wmVideoUrl}', 'TikTok-Watermark.mp4')">Download Watermark Video</button>`;
+                    }
+
+                    if (audioUrl) {
+                        html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${audioUrl}', 'TikTok-Audio.mp3')">Download Audio (MP3 / Sound)</button>`;
+                    }
+
+                    html += `<button class="btn" style="margin-top:4px;" onclick="resetTikTokDownloaderForAnother()">Download Another Video</button>`;
+
                     resDiv.innerHTML = html;
-                } else { resDiv.innerHTML = "Unable to fetch media."; }
-            } catch(e) { resDiv.innerHTML = "API Connection Error."; }
+                    resDiv.style.display = "block";
+                } else {
+                    progBox.style.display = "none";
+                    resDiv.innerHTML = `<span style="color:#ff4444;">Unable to fetch media. Check link or try another TikTok URL.</span>`;
+                    resDiv.style.display = "block";
+                }
+            } catch (e) {
+                clearInterval(timer);
+                progBox.style.display = "none";
+                resDiv.innerHTML = `<span style="color:#ff4444;">API Connection Error. Please check your internet connection.</span>`;
+                resDiv.style.display = "block";
+            } finally {
+                fetchBtn.disabled = false;
+                fetchBtn.innerText = "Download Now";
+            }
         }
 
         function genWAUrl() {
