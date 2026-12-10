@@ -483,6 +483,110 @@
             margin: 10px 0;
         }
 
+        /* Dilshan Weather Specific Styles */
+        .w-pill-group {
+            display: inline-flex;
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 3px;
+            gap: 3px;
+        }
+
+        .w-pill-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-sub);
+            padding: 5px 10px;
+            border-radius: 7px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .w-pill-btn.active {
+            background: var(--text-main);
+            color: var(--bg-color);
+        }
+
+        .w-chips {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+
+        .w-chips::-webkit-scrollbar {
+            display: none;
+        }
+
+        .w-chip {
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .w-chip:hover {
+            border-color: var(--text-main);
+        }
+
+        .w-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .w-stat-box {
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .w-hourly-row {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scrollbar-width: none;
+        }
+
+        .w-hourly-row::-webkit-scrollbar {
+            display: none;
+        }
+
+        .w-hour-card {
+            min-width: 68px;
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 10px 6px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+
+        .w-daily-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            background: var(--inner-box);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
         /* TikTok Downloader Styles */
         .tt-input-wrap {
             position: relative;
@@ -723,6 +827,7 @@
             <span class="close-drawer" onclick="closeDrawerMenu()">✕</span>
         </div>
         <div class="drawer-links">
+            <a href="#" onclick="closeDrawerMenu(); openToolDashboard('weatherTool');">🌤️ Dilshan Weather</a>
             <a href="#" onclick="closeDrawerMenu(); scrollToTools();">🛠️ All Tools</a>
             <a href="https://t.me/DILSHAN7878" target="_blank">✈️ Telegram Support</a>
         </div>
@@ -738,7 +843,7 @@
 
         <!-- Smart Search Bar Component -->
         <div class="search-box-container">
-            <input type="text" id="toolSearchInput" class="search-input" placeholder="🔍 Search any tool (e.g. qr, mp3, pdf, color)..." onkeyup="filterTools()">
+            <input type="text" id="toolSearchInput" class="search-input" placeholder="🔍 Search any tool (e.g. weather, qr, mp3, pdf)..." onkeyup="filterTools()">
         </div>
         
         <!-- MAIN HUB DASHBOARD -->
@@ -805,6 +910,12 @@
             <div class="section-title" id="toolsSectionTitle">🛠️ UTILITY TOOLS & GENERATORS</div>
             
             <div id="toolsListContainer">
+                <div class="card tool-item">
+                    <h3>🌤️ Dilshan Weather</h3>
+                    <p>Check real-time weather, hourly updates, 7-day forecast & GPS local weather in Sinhala & English</p>
+                    <button class="btn" onclick="openToolDashboard('weatherTool')">OPEN WEATHER</button>
+                </div>
+
                 <div class="card tool-item">
                     <h3>🎧 MP4 to MP3 Audio Converter</h3>
                     <p>Convert MP4 video files or video links into high-quality MP3 audio and download instantly</p>
@@ -971,6 +1082,100 @@
         </div>
 
         <!-- SEPARATE TOOL DASHBOARDS (Hidden Views) -->
+
+        <!-- DILSHAN WEATHER TOOL VIEW -->
+        <div id="weatherTool" class="tool-dashboard-view">
+            <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
+            
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+                    <div>
+                        <h3 style="margin-bottom:2px;">🌤️ Dilshan Weather</h3>
+                        <span id="wSubTitle" style="font-size:0.72rem; color:var(--text-sub); letter-spacing:0.6px;">REAL-TIME FORECAST</span>
+                    </div>
+                    <div style="display:flex; gap:6px;">
+                        <div class="w-pill-group">
+                            <button type="button" id="wLangEn" class="w-pill-btn active" onclick="setWeatherLang('en')">EN</button>
+                            <button type="button" id="wLangSi" class="w-pill-btn" onclick="setWeatherLang('si')">සිංහල</button>
+                        </div>
+                        <div class="w-pill-group">
+                            <button type="button" id="wUnitC" class="w-pill-btn active" onclick="setWeatherUnit('C')">°C</button>
+                            <button type="button" id="wUnitF" class="w-pill-btn" onclick="setWeatherUnit('F')">°F</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:8px; margin-bottom:10px;">
+                    <input type="text" id="wCityInput" placeholder="Search city (e.g. Colombo, Kandy)..." style="margin-bottom:0;" onkeydown="if(event.key==='Enter') searchWeatherCity()">
+                    <button type="button" class="btn btn-primary-light" style="width:auto; padding:0 16px;" onclick="searchWeatherCity()" id="wSearchBtn">GO</button>
+                    <button type="button" class="btn" style="width:auto; padding:0 14px;" onclick="useWeatherGps()" title="My Location">📍</button>
+                </div>
+
+                <div class="w-chips">
+                    <button type="button" class="w-chip" onclick="loadWeatherPreset('Colombo', 6.9271, 79.8612, 'Sri Lanka')">Colombo</button>
+                    <button type="button" class="w-chip" onclick="loadWeatherPreset('Kandy', 7.2906, 80.6337, 'Sri Lanka')">Kandy</button>
+                    <button type="button" class="w-chip" onclick="loadWeatherPreset('Kurunegala', 7.4863, 80.3623, 'Sri Lanka')">Kurunegala</button>
+                    <button type="button" class="w-chip" onclick="loadWeatherPreset('Galle', 6.0535, 80.2210, 'Sri Lanka')">Galle</button>
+                    <button type="button" class="w-chip" onclick="loadWeatherPreset('Jaffna', 9.6615, 80.0255, 'Sri Lanka')">Jaffna</button>
+                </div>
+
+                <div id="wStatusMsg" style="display:none; padding:10px; border-radius:10px; background:var(--inner-box); border:1px solid var(--border-color); font-size:0.82rem; color:var(--text-sub); text-align:center; margin-bottom:12px;"></div>
+
+                <div id="wMainDisplay">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+                        <div>
+                            <h2 id="wCityName" style="font-size:1.5rem; font-weight:800;">Colombo</h2>
+                            <div id="wRegionTime" style="font-size:0.78rem; color:var(--text-sub); margin-top:2px;">Sri Lanka</div>
+                        </div>
+                        <div style="display:inline-flex; align-items:center; gap:6px; background:var(--inner-box); border:1px solid var(--border-color); padding:5px 12px; border-radius:20px; font-size:0.78rem; font-weight:700;">
+                            <span class="live-dot" style="width:8px; height:8px;"></span>
+                            <span id="wConditionText">Loading...</span>
+                        </div>
+                    </div>
+
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin:16px 0;">
+                        <div style="display:flex; align-items:flex-start;">
+                            <span id="wCurrentTemp" style="font-size:3.8rem; font-weight:900; line-height:1;">--</span>
+                            <span id="wTempUnitSymbol" style="font-size:1.4rem; color:var(--text-sub); margin-top:6px; margin-left:4px;">°C</span>
+                        </div>
+                        <div id="wMainEmoji" style="font-size:3.6rem;">⛅</div>
+                    </div>
+
+                    <div class="w-stats-grid">
+                        <div class="w-stat-box">
+                            <div id="wLblFeels" style="font-size:0.72rem; color:var(--text-sub);">Feels Like</div>
+                            <div id="wValFeels" style="font-size:1.1rem; font-weight:800; margin-top:4px;">--°</div>
+                        </div>
+                        <div class="w-stat-box">
+                            <div id="wLblHumidity" style="font-size:0.72rem; color:var(--text-sub);">Humidity</div>
+                            <div id="wValHumidity" style="font-size:1.1rem; font-weight:800; margin-top:4px;">--%</div>
+                        </div>
+                        <div class="w-stat-box">
+                            <div id="wLblWind" style="font-size:0.72rem; color:var(--text-sub);">Wind Speed</div>
+                            <div id="wValWind" style="font-size:1.1rem; font-weight:800; margin-top:4px;">-- km/h</div>
+                        </div>
+                        <div class="w-stat-box">
+                            <div id="wLblUv" style="font-size:0.72rem; color:var(--text-sub);">UV Index</div>
+                            <div id="wValUv" style="font-size:1.1rem; font-weight:800; margin-top:4px;">--</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <div id="wTitleHourly" style="font-size:0.75rem; font-weight:800; color:var(--text-sub); letter-spacing:0.6px; margin-bottom:10px; text-transform:uppercase;">NEXT 12 HOURS</div>
+                        <div id="wHourlyContainer" class="w-hourly-row"></div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <div id="wTitleDaily" style="font-size:0.75rem; font-weight:800; color:var(--text-sub); letter-spacing:0.6px; margin-bottom:10px; text-transform:uppercase;">7-DAY FORECAST</div>
+                        <div id="wDailyContainer"></div>
+                    </div>
+                </div>
+
+                <div style="margin-top:16px; padding-top:12px; border-top:1px solid var(--border-color); text-align:center; font-size:0.75rem; color:var(--text-sub); font-weight:700;">
+                    Powered By Chamidu Dilshan
+                </div>
+            </div>
+        </div>
 
         <!-- MP4 TO MP3 CONVERTER TOOL VIEW -->
         <div id="mp4ToMp3Tool" class="tool-dashboard-view">
@@ -1716,6 +1921,9 @@
                 targetView.style.display = 'block';
                 if (toolId === 'currencyTool') convertLiveCurrency();
                 if (toolId === 'qrTool') renderQrTypeFields();
+                if (toolId === 'weatherTool' && !wLastData) {
+                    loadWeatherPreset('Colombo', 6.9271, 79.8612, 'Sri Lanka');
+                }
             }
             window.scrollTo(0, 0);
         }
@@ -1729,6 +1937,242 @@
             });
             document.getElementById('mainHubDashboard').style.display = 'block';
             window.scrollTo(0, 0);
+        }
+
+        // --- DILSHAN WEATHER LOGIC ---
+        let wLang = 'en';
+        let wUnit = 'C';
+        let wLastData = null;
+        let wCurrentLocation = { name: 'Colombo', lat: 6.9271, lon: 79.8612, country: 'Sri Lanka' };
+
+        const wDict = {
+            en: {
+                sub: 'REAL-TIME FORECAST',
+                placeholder: 'Search city (e.g. Colombo, Kandy)...',
+                go: 'GO',
+                feels: 'Feels Like',
+                humidity: 'Humidity',
+                wind: 'Wind Speed',
+                uv: 'UV Index',
+                hourly: 'NEXT 12 HOURS',
+                daily: '7-DAY FORECAST',
+                today: 'Today',
+                loading: 'Fetching weather data...',
+                notFound: 'City not found. Please check the spelling.',
+                gpsError: 'Unable to access GPS location.',
+                days: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+            },
+            si: {
+                sub: 'සජීවී කාලගුණ වාර්තාව',
+                placeholder: 'නගරය සොයන්න (උදා: Colombo, Kandy)...',
+                go: 'සොයන්න',
+                feels: 'දැනෙන උෂ්ණත්වය',
+                humidity: 'ආර්ද්‍රතාවය',
+                wind: 'සුළඟේ වේගය',
+                uv: 'UV දර්ශකය',
+                hourly: 'ඉදිරි පැය 12',
+                daily: 'දින 7 කාලගුණ අනාවැකිය',
+                today: 'අද',
+                loading: 'කාලගුණ දත්ත ලබා ගනිමින්...',
+                notFound: 'නගරය හමු නොවීය. නැවත පරීක්ෂා කරන්න.',
+                gpsError: 'GPS ස්ථානය ලබා ගැනීමට නොහැකි විය.',
+                days: ['ඉරිදා', 'සඳුදා', 'අඟහ', 'බදාදා', 'බ්‍රහස්', 'සිකු', 'සෙන']
+            }
+        };
+
+        function getWeatherMeta(code) {
+            const map = {
+                0: { emoji: '☀️', en: 'Clear Sky', si: 'පැහැදිලි අහස' },
+                1: { emoji: '🌤️', en: 'Mainly Clear', si: 'ප්‍රධාන වශයෙන් පැහැදිලියි' },
+                2: { emoji: '⛅', en: 'Partly Cloudy', si: 'මද වළාකුළු' },
+                3: { emoji: '☁️', en: 'Overcast', si: 'වළාකුළු සහිතයි' },
+                45: { emoji: '🌫️', en: 'Foggy', si: 'මීදුම සහිතයි' },
+                48: { emoji: '🌫️', en: 'Depositing Rime Fog', si: 'ඝන මීදුම' },
+                51: { emoji: '🌦️', en: 'Light Drizzle', si: 'සිහින් පොද වැස්ස' },
+                53: { emoji: '🌦️', en: 'Moderate Drizzle', si: 'පොද වැස්ස' },
+                55: { emoji: '🌧️', en: 'Dense Drizzle', si: 'තද පොද වැස්ස' },
+                61: { emoji: '🌧️', en: 'Slight Rain', si: 'සැහැල්ලු වැස්ස' },
+                63: { emoji: '🌧️', en: 'Moderate Rain', si: 'සාමාන්‍ය වැස්ස' },
+                65: { emoji: '⛈️', en: 'Heavy Rain', si: 'තද වැස්ස' },
+                80: { emoji: '🌦️', en: 'Rain Showers', si: 'වැසි වාර' },
+                81: { emoji: '🌧️', en: 'Moderate Showers', si: 'තද වැසි වාර' },
+                82: { emoji: '⛈️', en: 'Violent Showers', si: 'ධාරානිපාත වැසි' },
+                95: { emoji: '⛈️', en: 'Thunderstorm', si: 'ගිගුරුම් සහිත වැසි' },
+                96: { emoji: '⛈️', en: 'Thunderstorm with Hail', si: 'අකුණු සහිත තද වැසි' },
+                99: { emoji: '⛈️', en: 'Heavy Thunderstorm', si: 'දැඩි ගිගුරුම් වැසි' }
+            };
+            return map[code] || { emoji: '⛅', en: 'Cloudy', si: 'වළාකුළු සහිතයි' };
+        }
+
+        function formatWTemp(celsius) {
+            if (celsius === null || celsius === undefined || isNaN(celsius)) return '--';
+            const val = wUnit === 'F' ? (celsius * 9 / 5) + 32 : celsius;
+            return Math.round(val);
+        }
+
+        function setWeatherLang(lang) {
+            wLang = lang;
+            document.getElementById('wLangEn').classList.toggle('active', lang === 'en');
+            document.getElementById('wLangSi').classList.toggle('active', lang === 'si');
+            const t = wDict[lang];
+            document.getElementById('wSubTitle').innerText = t.sub;
+            document.getElementById('wCityInput').placeholder = t.placeholder;
+            document.getElementById('wSearchBtn').innerText = t.go;
+            document.getElementById('wLblFeels').innerText = t.feels;
+            document.getElementById('wLblHumidity').innerText = t.humidity;
+            document.getElementById('wLblWind').innerText = t.wind;
+            document.getElementById('wLblUv').innerText = t.uv;
+            document.getElementById('wTitleHourly').innerText = t.hourly;
+            document.getElementById('wTitleDaily').innerText = t.daily;
+            if (wLastData) renderWeatherUI();
+        }
+
+        function setWeatherUnit(unit) {
+            wUnit = unit;
+            document.getElementById('wUnitC').classList.toggle('active', unit === 'C');
+            document.getElementById('wUnitF').classList.toggle('active', unit === 'F');
+            document.getElementById('wTempUnitSymbol').innerText = '°' + unit;
+            if (wLastData) renderWeatherUI();
+        }
+
+        async function loadWeatherPreset(name, lat, lon, country) {
+            wCurrentLocation = { name, lat, lon, country };
+            await fetchWeatherCoords(lat, lon);
+        }
+
+        async function searchWeatherCity() {
+            const q = document.getElementById('wCityInput').value.trim();
+            if (!q) return;
+            const status = document.getElementById('wStatusMsg');
+            status.style.display = 'block';
+            status.innerText = wDict[wLang].loading;
+
+            try {
+                const geoRes = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=1&language=en&format=json`);
+                const geoData = await geoRes.json();
+                if (!geoData.results || geoData.results.length === 0) {
+                    status.innerText = wDict[wLang].notFound;
+                    return;
+                }
+                const place = geoData.results[0];
+                wCurrentLocation = {
+                    name: place.name,
+                    lat: place.latitude,
+                    lon: place.longitude,
+                    country: place.country || ''
+                };
+                await fetchWeatherCoords(place.latitude, place.longitude);
+            } catch (e) {
+                status.innerText = wDict[wLang].notFound;
+            }
+        }
+
+        function useWeatherGps() {
+            const status = document.getElementById('wStatusMsg');
+            if (!navigator.geolocation) {
+                status.style.display = 'block';
+                status.innerText = wDict[wLang].gpsError;
+                return;
+            }
+            status.style.display = 'block';
+            status.innerText = wDict[wLang].loading;
+
+            navigator.geolocation.getCurrentPosition(async pos => {
+                const lat = pos.coords.latitude;
+                const lon = pos.coords.longitude;
+                wCurrentLocation = {
+                    name: wLang === 'si' ? 'ඔබේ ස්ථානය' : 'My Location',
+                    lat,
+                    lon,
+                    country: `${lat.toFixed(2)}, ${lon.toFixed(2)}`
+                };
+                await fetchWeatherCoords(lat, lon);
+            }, () => {
+                status.innerText = wDict[wLang].gpsError;
+            });
+        }
+
+        async function fetchWeatherCoords(lat, lon) {
+            const status = document.getElementById('wStatusMsg');
+            status.style.display = 'block';
+            status.innerText = wDict[wLang].loading;
+
+            try {
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,uv_index_max&timezone=auto&forecast_days=7`;
+                const res = await fetch(url);
+                const data = await res.json();
+                wLastData = data;
+                status.style.display = 'none';
+                renderWeatherUI();
+            } catch (e) {
+                status.innerText = "Error loading weather data.";
+            }
+        }
+
+        function renderWeatherUI() {
+            if (!wLastData) return;
+            const cur = wLastData.current;
+            const meta = getWeatherMeta(cur.weather_code);
+            const t = wDict[wLang];
+
+            document.getElementById('wCityName').innerText = wCurrentLocation.name;
+            const localTime = cur.time ? cur.time.split('T')[1] : '';
+            document.getElementById('wRegionTime').innerText = `${wCurrentLocation.country}${localTime ? ' • ' + localTime : ''}`;
+            document.getElementById('wConditionText').innerText = meta[wLang];
+            document.getElementById('wCurrentTemp').innerText = formatWTemp(cur.temperature_2m);
+            document.getElementById('wMainEmoji').innerText = meta.emoji;
+
+            document.getElementById('wValFeels').innerText = `${formatWTemp(cur.apparent_temperature)}°${wUnit}`;
+            document.getElementById('wValHumidity').innerText = `${cur.relative_humidity_2m}%`;
+            document.getElementById('wValWind').innerText = `${Math.round(cur.wind_speed_10m)} km/h`;
+            const todayUv = wLastData.daily && wLastData.daily.uv_index_max ? wLastData.daily.uv_index_max[0] : '--';
+            document.getElementById('wValUv').innerText = todayUv;
+
+            // Hourly Forecast (Next 12 hours)
+            const hourlyBox = document.getElementById('wHourlyContainer');
+            hourlyBox.innerHTML = '';
+            if (wLastData.hourly && wLastData.hourly.time) {
+                const nowIso = cur.time || '';
+                let startIndex = wLastData.hourly.time.findIndex(tm => tm >= nowIso);
+                if (startIndex < 0) startIndex = 0;
+
+                for (let i = startIndex; i < Math.min(startIndex + 12, wLastData.hourly.time.length); i++) {
+                    const hrStr = wLastData.hourly.time[i].split('T')[1] || '';
+                    const hMeta = getWeatherMeta(wLastData.hourly.weather_code[i]);
+                    const hTemp = formatWTemp(wLastData.hourly.temperature_2m[i]);
+                    hourlyBox.innerHTML += `
+                        <div class="w-hour-card">
+                            <div style="font-size:0.7rem; color:var(--text-sub);">${hrStr}</div>
+                            <div style="font-size:1.3rem; margin:6px 0;">${hMeta.emoji}</div>
+                            <div style="font-size:0.85rem; font-weight:800;">${hTemp}°</div>
+                        </div>
+                    `;
+                }
+            }
+
+            // 7-Day Forecast
+            const dailyBox = document.getElementById('wDailyContainer');
+            dailyBox.innerHTML = '';
+            if (wLastData.daily && wLastData.daily.time) {
+                for (let d = 0; d < wLastData.daily.time.length; d++) {
+                    const dateObj = new Date(wLastData.daily.time[d] + 'T00:00:00');
+                    const dayLabel = d === 0 ? t.today : t.days[dateObj.getDay()];
+                    const dMeta = getWeatherMeta(wLastData.daily.weather_code[d]);
+                    const maxT = formatWTemp(wLastData.daily.temperature_2m_max[d]);
+                    const minT = formatWTemp(wLastData.daily.temperature_2m_min[d]);
+
+                    dailyBox.innerHTML += `
+                        <div class="w-daily-row">
+                            <div style="font-weight:700; width:75px;">${dayLabel}</div>
+                            <div style="display:flex; align-items:center; gap:6px; color:var(--text-sub); font-size:0.78rem;">
+                                <span style="font-size:1.15rem;">${dMeta.emoji}</span>
+                                <span>${dMeta[wLang]}</span>
+                            </div>
+                            <div style="font-weight:800;">${maxT}° <span style="color:var(--text-sub); font-weight:500;">/ ${minT}°</span></div>
+                        </div>
+                    `;
+                }
+            }
         }
 
         // System Uptime Clock
