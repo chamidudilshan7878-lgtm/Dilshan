@@ -115,12 +115,63 @@
             100% { transform: translateX(-100%); }
         }
 
+        /* Responsive Container: Mobile first + PC / Desktop wide layout */
         .container {
-            max-width: 480px;
+            width: 100%;
+            max-width: 520px;
             margin: 0 auto;
-            padding: 20px 15px;
+            padding: 20px 16px;
             position: relative;
             z-index: 5;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                max-width: 980px;
+                padding: 28px 24px;
+            }
+
+            .overview-grid {
+                display: grid;
+                grid-template-columns: 1.2fr 0.8fr;
+                gap: 20px;
+                align-items: start;
+            }
+
+            .uptime-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+
+            #toolsListContainer {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            #toolsListContainer .card.tool-item {
+                margin-bottom: 0;
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+            }
+
+            .feature-box {
+                height: 360px !important;
+            }
+        }
+
+        @media (min-width: 1120px) {
+            .container {
+                max-width: 1140px;
+            }
+
+            #toolsListContainer {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .feature-box {
+                height: 420px !important;
+            }
         }
 
         /* Navigation Bar with Menu & Theme Toggle */
@@ -482,6 +533,8 @@
         .tool-dashboard-view {
             display: none;
             width: 100%;
+            max-width: 720px;
+            margin: 0 auto;
         }
 
         .res-output {
@@ -492,7 +545,7 @@
             border-radius: 10px;
             font-size: 0.85rem;
             text-align: center;
-            word-break: break-all;
+            word-break: break-word;
         }
 
         .res-output img, .res-output canvas, .res-output video, .res-output audio {
@@ -773,7 +826,7 @@
             align-items: center;
             gap: 12px;
             width: calc(100% - 40px);
-            max-width: 420px;
+            max-width: 460px;
             backdrop-filter: blur(12px);
             box-shadow: 0 8px 25px rgba(0,0,0,0.4);
         }
@@ -857,7 +910,7 @@
 
         <!-- Smart Search Bar Component -->
         <div class="search-box-container">
-            <input type="text" id="toolSearchInput" class="search-input" placeholder="🔍 Search any tool (e.g. weather, qr, mp3, pdf)..." onkeyup="filterTools()">
+            <input type="text" id="toolSearchInput" class="search-input" placeholder="🔍 Search any tool (e.g. weather, qr, mp3, pdf, age, timer)..." onkeyup="filterTools()">
         </div>
         
         <!-- MAIN HUB DASHBOARD -->
@@ -871,53 +924,59 @@
             <!-- Smart App Install Button -->
             <button id="installAppBtn" class="install-app-btn" onclick="installPwaApp()">📲 INSTALL APP</button>
 
-            <!-- Video Feature Container -->
-            <div class="feature-box">
-                <video id="featureVideo" src="https://github.com/chamidudilshan7878-lgtm/Dilshan/raw/refs/heads/main/video.mp4" autoplay loop muted playsinline></video>
-            </div>
+            <div class="overview-grid">
+                <div>
+                    <!-- Video Feature Container -->
+                    <div class="feature-box">
+                        <video id="featureVideo" src="https://github.com/chamidudilshan7878-lgtm/Dilshan/raw/refs/heads/main/video.mp4" autoplay loop muted playsinline></video>
+                    </div>
 
-            <!-- Live System Uptime Card -->
-            <div class="card">
-                <div class="uptime-header">
-                    <span class="live-dot"></span> SYSTEM UPTIME • LIVE
-                </div>
-                <div class="uptime-grid">
-                    <div class="uptime-box">
-                        <div class="uptime-num" id="upYears">0</div>
-                        <div class="uptime-lbl">Years</div>
-                    </div>
-                    <div class="uptime-box">
-                        <div class="uptime-num" id="upMonths">0</div>
-                        <div class="uptime-lbl">Months</div>
-                    </div>
-                    <div class="uptime-box">
-                        <div class="uptime-num" id="upDays">0</div>
-                        <div class="uptime-lbl">Days</div>
-                    </div>
-                    <div class="uptime-box">
-                        <div class="uptime-num" id="upHours">0</div>
-                        <div class="uptime-lbl">Hours</div>
-                    </div>
-                    <div class="uptime-box">
-                        <div class="uptime-num" id="upMins">0</div>
-                        <div class="uptime-lbl">Minutes</div>
-                    </div>
-                    <div class="uptime-box">
-                        <div class="uptime-num" id="upSecs">0</div>
-                        <div class="uptime-lbl">Seconds</div>
+                    <!-- Owner Contact Section -->
+                    <div class="section-title" style="margin-top: 10px;">👑 OWNER CONTACT</div>
+                    <div class="card">
+                        <h3>Contact Dilshan</h3>
+                        <p>Reach out directly for inquiries, custom tools, or support via Telegram below.</p>
+                        <a href="https://t.me/DILSHAN7878" target="_blank" rel="noopener noreferrer" class="btn">✈️ TELEGRAM (@DILSHAN7878)</a>
                     </div>
                 </div>
-                <div class="uptime-footer">
-                    SYSTEM ONLINE SINCE 07 NOVEMBER 2026 • 08:30 AM
-                </div>
-            </div>
 
-            <!-- Owner Contact Section -->
-            <div class="section-title">👑 OWNER CONTACT</div>
-            <div class="card">
-                <h3>Contact Dilshan</h3>
-                <p>Reach out directly for inquiries, custom tools, or support via Telegram below.</p>
-                <a href="https://t.me/DILSHAN7878" target="_blank" rel="noopener noreferrer" class="btn">✈️ TELEGRAM (@DILSHAN7878)</a>
+                <div>
+                    <!-- Live System Uptime Card -->
+                    <div class="card">
+                        <div class="uptime-header">
+                            <span class="live-dot"></span> SYSTEM UPTIME • LIVE
+                        </div>
+                        <div class="uptime-grid">
+                            <div class="uptime-box">
+                                <div class="uptime-num" id="upYears">0</div>
+                                <div class="uptime-lbl">Years</div>
+                            </div>
+                            <div class="uptime-box">
+                                <div class="uptime-num" id="upMonths">0</div>
+                                <div class="uptime-lbl">Months</div>
+                            </div>
+                            <div class="uptime-box">
+                                <div class="uptime-num" id="upDays">0</div>
+                                <div class="uptime-lbl">Days</div>
+                            </div>
+                            <div class="uptime-box">
+                                <div class="uptime-num" id="upHours">0</div>
+                                <div class="uptime-lbl">Hours</div>
+                            </div>
+                            <div class="uptime-box">
+                                <div class="uptime-num" id="upMins">0</div>
+                                <div class="uptime-lbl">Minutes</div>
+                            </div>
+                            <div class="uptime-box">
+                                <div class="uptime-num" id="upSecs">0</div>
+                                <div class="uptime-lbl">Seconds</div>
+                            </div>
+                        </div>
+                        <div class="uptime-footer">
+                            SYSTEM ONLINE SINCE 07 NOVEMBER 2026 • 08:30 AM
+                        </div>
+                    </div>
+                </div>
             </div>
 
             <!-- Utility Tools Section -->
@@ -925,177 +984,318 @@
             
             <div id="toolsListContainer">
                 <div class="card tool-item">
-                    <h3>🌤️ Dilshan Weather</h3>
-                    <p>Check real-time weather, hourly updates, 7-day forecast & GPS local weather in Sinhala & English</p>
+                    <div>
+                        <h3>🗜️ Image Compressor & Resizer</h3>
+                        <p>Reduce image file size (KB/MB) or resize width & height directly in browser</p>
+                    </div>
+                    <button class="btn" onclick="openToolDashboard('imgCompressTool')">OPEN TOOL</button>
+                </div>
+
+                <div class="card tool-item">
+                    <div>
+                        <h3>🎂 Age & Birthday Calculator</h3>
+                        <p>Calculate exact age in years, months, days & countdown to next birthday</p>
+                    </div>
+                    <button class="btn" onclick="openToolDashboard('ageCalcTool')">OPEN CALCULATOR</button>
+                </div>
+
+                <div class="card tool-item">
+                    <div>
+                        <h3>⏱️ Stopwatch & Countdown Timer</h3>
+                        <p>Track lap times with stopwatch or run countdown timer with alert tone</p>
+                    </div>
+                    <button class="btn" onclick="openToolDashboard('timerTool')">OPEN TIMER</button>
+                </div>
+
+                <div class="card tool-item">
+                    <div>
+                        <h3>🌤️ Dilshan Weather</h3>
+                        <p>Check real-time weather, hourly updates, 7-day forecast & GPS local weather in Sinhala & English</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('weatherTool')">OPEN WEATHER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎧 MP4 to MP3 Audio Converter</h3>
-                    <p>Convert MP4 video files or video links into high-quality MP3 audio and download instantly</p>
+                    <div>
+                        <h3>🎧 MP4 to MP3 Audio Converter</h3>
+                        <p>Convert MP4 video files or video links into high-quality MP3 audio and download instantly</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('mp4ToMp3Tool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>💱 Live Currency Converter</h3>
-                    <p>Convert USD, EUR, LKR and global currencies with live real-time rates</p>
+                    <div>
+                        <h3>💱 Live Currency Converter</h3>
+                        <p>Convert USD, EUR, LKR and global currencies with live real-time rates</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('currencyTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🌐 Multi-Language Translate & Voice Studio</h3>
-                    <p>Translate text to Sinhala, English, Tamil, Japanese, Korean & generate downloadable audio</p>
+                    <div>
+                        <h3>🌐 Multi-Language Translate & Voice Studio</h3>
+                        <p>Translate text to Sinhala, English, Tamil, Japanese, Korean & generate downloadable audio</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('translateVoiceTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>📚 Sinhala & English Medium Past Papers</h3>
-                    <p>Search and download O/L, A/L and School Term Past Papers instantly</p>
+                    <div>
+                        <h3>📚 Sinhala & English Medium Past Papers</h3>
+                        <p>Search and download O/L, A/L and School Term Past Papers instantly</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('pastPaperTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>📖 Wikipedia & World Info Search</h3>
-                    <p>Search any worldwide topic, artist, or history instantly via Wikipedia</p>
+                    <div>
+                        <h3>📖 Wikipedia & World Info Search</h3>
+                        <p>Search any worldwide topic, artist, or history instantly via Wikipedia</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('wikiTool')">OPEN SEARCH</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎵 Global Song & Artist Catalog</h3>
-                    <p>Search any artist name (e.g. Yohani, Alan Walker, Sanuka) or song to find all tracks instantly</p>
+                    <div>
+                        <h3>🎵 Global Song & Artist Catalog</h3>
+                        <p>Search any artist name (e.g. Yohani, Alan Walker, Sanuka) or song to find all tracks instantly</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('songDownloadTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🔄 JPG & PNG Image Converter</h3>
-                    <p>Convert JPG images to PNG or PNG images to JPG format instantly</p>
+                    <div>
+                        <h3>🔄 JPG & PNG Image Converter</h3>
+                        <p>Convert JPG images to PNG or PNG images to JPG format instantly</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('imgConvTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎨 Image Color Extractor</h3>
-                    <p>Extract Color Palette & HEX/RGB Codes from Images</p>
+                    <div>
+                        <h3>🎨 Image Color Extractor</h3>
+                        <p>Extract Color Palette & HEX/RGB Codes from Images</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('colorExtractTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>⚖️ Smart Unit Converter</h3>
-                    <p>Convert Weight, Length & Data Units</p>
+                    <div>
+                        <h3>⚖️ Smart Unit Converter</h3>
+                        <p>Convert Weight, Length & Data Units</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('unitConvTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎁 Random Giveaway / Name Picker</h3>
-                    <p>Pick Lucky Winners Randomly with Animation</p>
+                    <div>
+                        <h3>🎁 Random Giveaway / Name Picker</h3>
+                        <p>Pick Lucky Winners Randomly with Animation</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('giveawayTool')">OPEN PICKER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>📄 PDF & Image Converter</h3>
-                    <p>Convert PDF to Images or Images to PDF</p>
+                    <div>
+                        <h3>📄 PDF & Image Converter</h3>
+                        <p>Convert PDF to Images or Images to PDF</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('pdfTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🖼️ Background Remover</h3>
-                    <p>Remove Background from Photos Easily</p>
+                    <div>
+                        <h3>🖼️ Background Remover</h3>
+                        <p>Remove Background from Photos Easily</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('bgRemoveTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🌐 Network Ping & Status Checker</h3>
-                    <p>Check Website Uptime and Server Response</p>
+                    <div>
+                        <h3>🌐 Network Ping & Status Checker</h3>
+                        <p>Check Website Uptime and Server Response</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('pingTool')">OPEN CHECKER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>📱 Device Info & IP Checker</h3>
-                    <p>View your IP Address and Device Specs</p>
+                    <div>
+                        <h3>📱 Device Info & IP Checker</h3>
+                        <p>View your IP Address and Device Specs</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('ipInfoTool')">OPEN CHECKER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🔐 Base64 / URL Encoder & Decoder</h3>
-                    <p>Encode or Decode Text Strings Instantly</p>
+                    <div>
+                        <h3>🔐 Base64 / URL Encoder & Decoder</h3>
+                        <p>Encode or Decode Text Strings Instantly</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('encoderTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>📝 Text Case & Word Counter</h3>
-                    <p>Count Words, Characters and Change Case</p>
+                    <div>
+                        <h3>📝 Text Case & Word Counter</h3>
+                        <p>Count Words, Characters and Change Case</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('textCounterTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎨 Color Picker & Converter</h3>
-                    <p>Convert HEX, RGB, HSL and Pick Colors</p>
+                    <div>
+                        <h3>🎨 Color Picker & Converter</h3>
+                        <p>Convert HEX, RGB, HSL and Pick Colors</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('colorPickerTool')">OPEN PICKER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🧮 Advanced Cyber Calculator</h3>
-                    <p>Full Featured Calculator for All Calculations</p>
+                    <div>
+                        <h3>🧮 Advanced Cyber Calculator</h3>
+                        <p>Full Featured Calculator for All Calculations</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('calcTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>WhatsApp Unban Tool</h3>
-                    <p>Generate Official Appeal Emails Fast</p>
+                    <div>
+                        <h3>WhatsApp Unban Tool</h3>
+                        <p>Generate Official Appeal Emails Fast</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('unbanTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>Advanced QR Generator</h3>
-                    <p>Create QR Codes for URL, Text, Wi-Fi, vCard & Custom Colors</p>
+                    <div>
+                        <h3>Advanced QR Generator</h3>
+                        <p>Create QR Codes for URL, Text, Wi-Fi, vCard & Custom Colors</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('qrTool')">OPEN GENERATOR</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>📷 Live & File QR Scanner</h3>
-                    <p>Scan QR from Camera or Image File</p>
+                    <div>
+                        <h3>📷 Live & File QR Scanner</h3>
+                        <p>Scan QR from Camera or Image File</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('qrScannerTool')">OPEN SCANNER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🏷️ Barcode Maker</h3>
-                    <p>Generate Custom Colored Barcodes</p>
+                    <div>
+                        <h3>🏷️ Barcode Maker</h3>
+                        <p>Generate Custom Colored Barcodes</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('barcodeTool')">OPEN MAKER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>Password Generator</h3>
-                    <p>Generate Strong Custom Passwords</p>
+                    <div>
+                        <h3>Password Generator</h3>
+                        <p>Generate Strong Custom Passwords</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('passTool')">OPEN GENERATOR</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>🎵 TikTok Downloader</h3>
-                    <p>Download TikTok Videos (HD / No Watermark), Slideshow Photos & MP3 Audio</p>
+                    <div>
+                        <h3>🎵 TikTok Downloader</h3>
+                        <p>Download TikTok Videos (HD / No Watermark), Slideshow Photos & MP3 Audio</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('dlTool')">OPEN DOWNLOADER</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>WhatsApp URL Generator</h3>
-                    <p>Direct Message Links for Phone Numbers</p>
+                    <div>
+                        <h3>WhatsApp URL Generator</h3>
+                        <p>Direct Message Links for Phone Numbers</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('urlTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>Group Link QR Tool</h3>
-                    <p>Convert WhatsApp Group Links to QR</p>
+                    <div>
+                        <h3>Group Link QR Tool</h3>
+                        <p>Convert WhatsApp Group Links to QR</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('groupQrTool')">OPEN TOOL</button>
                 </div>
 
                 <div class="card tool-item">
-                    <h3>Catalogue Splitter</h3>
-                    <p>Split Image into Grid Tiles</p>
+                    <div>
+                        <h3>Catalogue Splitter</h3>
+                        <p>Split Image into Grid Tiles</p>
+                    </div>
                     <button class="btn" onclick="openToolDashboard('splitTool')">OPEN TOOL</button>
                 </div>
+            </div>
+
+            <div id="noToolsFoundMsg" class="card" style="display:none; text-align:center; margin-top:12px;">
+                <p style="margin-bottom:0;">❌ No matching tools found. Try another keyword.</p>
             </div>
 
         </div>
 
         <!-- SEPARATE TOOL DASHBOARDS -->
+
+        <!-- IMAGE COMPRESSOR & RESIZER -->
+        <div id="imgCompressTool" class="tool-dashboard-view">
+            <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
+            <div class="card">
+                <h3>🗜️ Image Compressor & Resizer</h3>
+                <p>Select an image, adjust quality/max width, and download smaller file size:</p>
+                <input type="file" id="compressImgInput" accept="image/*">
+                <label style="font-size:0.78rem; color:var(--text-sub);">Quality (10% - 100%):</label>
+                <input type="number" id="compressQuality" value="70" min="10" max="100">
+                <label style="font-size:0.78rem; color:var(--text-sub);">Max Width in px (0 = keep original):</label>
+                <input type="number" id="compressMaxWidth" value="1200" min="0" max="6000">
+                <button class="btn btn-primary-light" onclick="compressAndResizeImage()">COMPRESS & PREVIEW</button>
+                <div id="compressResult" class="res-output" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- AGE & BIRTHDAY CALCULATOR -->
+        <div id="ageCalcTool" class="tool-dashboard-view">
+            <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
+            <div class="card">
+                <h3>🎂 Age & Birthday Calculator</h3>
+                <p>Select your date of birth to calculate exact age and days until next birthday:</p>
+                <label style="font-size:0.78rem; color:var(--text-sub);">Date of Birth:</label>
+                <input type="date" id="dobInput">
+                <button class="btn btn-primary-light" onclick="calculateExactAge()">CALCULATE AGE</button>
+                <div id="ageCalcResult" class="res-output" style="display:none;"></div>
+            </div>
+        </div>
+
+        <!-- STOPWATCH & COUNTDOWN TIMER -->
+        <div id="timerTool" class="tool-dashboard-view">
+            <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
+            <div class="card" style="text-align:center;">
+                <h3>⏱️ Stopwatch</h3>
+                <div id="swDisplay" style="font-size:2.2rem; font-weight:900; margin:14px 0;">00:00:00.0</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">
+                    <button class="btn btn-primary-light" onclick="startStopwatch()">START</button>
+                    <button class="btn" onclick="lapStopwatch()">LAP</button>
+                    <button class="btn" onclick="resetStopwatch()">RESET</button>
+                </div>
+                <div id="swLaps" style="margin-top:12px; font-size:0.8rem; color:var(--text-sub); text-align:left;"></div>
+            </div>
+
+            <div class="card" style="text-align:center;">
+                <h3>⏳ Countdown Timer</h3>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <input type="number" id="cdMinutes" value="1" min="0" max="999" placeholder="Minutes">
+                    <input type="number" id="cdSeconds" value="0" min="0" max="59" placeholder="Seconds">
+                </div>
+                <div id="cdDisplay" style="font-size:2.2rem; font-weight:900; margin:12px 0;">01:00</div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                    <button class="btn btn-primary-light" onclick="startCountdown()">START TIMER</button>
+                    <button class="btn" onclick="resetCountdown()">STOP / RESET</button>
+                </div>
+            </div>
+        </div>
 
         <!-- DILSHAN WEATHER TOOL VIEW -->
         <div id="weatherTool" class="tool-dashboard-view">
@@ -1811,14 +2011,23 @@
             document.getElementById('toolsSectionTitle').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Tool Search Filter
+        // Tool Search Filter with No Results Message
         function filterTools() {
             const q = document.getElementById('toolSearchInput').value.toLowerCase().trim();
             const items = document.querySelectorAll('.tool-item');
+            const noRes = document.getElementById('noToolsFoundMsg');
+            let visibleCount = 0;
+
             items.forEach(item => {
                 const txt = item.innerText.toLowerCase();
-                item.style.display = (q === "" || txt.includes(q)) ? 'block' : 'none';
+                const show = (q === "" || txt.includes(q));
+                item.style.display = show ? '' : 'none';
+                if (show) visibleCount++;
             });
+
+            if (noRes) {
+                noRes.style.display = (visibleCount === 0) ? 'block' : 'none';
+            }
         }
 
         // Theme Toggle Logic
@@ -1875,13 +2084,17 @@
                 media.load();
             });
 
-            view.querySelectorAll('input[type="text"], input[type="email"], input[type="file"], textarea').forEach(el => {
+            view.querySelectorAll('input[type="text"], input[type="email"], input[type="file"], input[type="date"], textarea').forEach(el => {
                 el.value = (el.id === 'passPrefix') ? 'Dilshan#' : '';
             });
 
             view.querySelectorAll('input[type="number"]').forEach(el => {
                 if (el.id === 'currAmount') el.value = '1';
                 else if (el.id === 'passLen') el.value = '12';
+                else if (el.id === 'compressQuality') el.value = '70';
+                else if (el.id === 'compressMaxWidth') el.value = '1200';
+                else if (el.id === 'cdMinutes') el.value = '1';
+                else if (el.id === 'cdSeconds') el.value = '0';
                 else el.value = '';
             });
 
@@ -1899,6 +2112,11 @@
                     res.style.display = 'none';
                 }
             });
+
+            if (toolId === 'timerTool') {
+                resetStopwatch();
+                resetCountdown();
+            }
 
             const tvBox = document.getElementById('tvTranslatedBox');
             const tvTxt = document.getElementById('tvTranslatedText');
@@ -1948,6 +2166,203 @@
             });
             document.getElementById('mainHubDashboard').style.display = 'block';
             window.scrollTo(0, 0);
+        }
+
+        // --- IMAGE COMPRESSOR & RESIZER ---
+        function formatBytes(bytes) {
+            if (!bytes) return '0 B';
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+        }
+
+        function compressAndResizeImage() {
+            const file = document.getElementById('compressImgInput').files[0];
+            const out = document.getElementById('compressResult');
+            const qualityPct = Math.min(100, Math.max(10, parseInt(document.getElementById('compressQuality').value) || 70));
+            const maxW = Math.max(0, parseInt(document.getElementById('compressMaxWidth').value) || 0);
+
+            if (!file) {
+                alert("Please select an image first!");
+                return;
+            }
+
+            out.style.display = 'block';
+            out.innerText = "Compressing image...";
+
+            const reader = new FileReader();
+            reader.onload = e => {
+                const img = new Image();
+                img.onload = () => {
+                    let targetW = img.width;
+                    let targetH = img.height;
+                    if (maxW > 0 && img.width > maxW) {
+                        targetW = maxW;
+                        targetH = Math.round((img.height * maxW) / img.width);
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = targetW;
+                    canvas.height = targetH;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+                    canvas.toBlob(blob => {
+                        if (!blob) {
+                            out.innerHTML = `<span style="color:#ff4444;">Failed to compress image.</span>`;
+                            return;
+                        }
+                        const url = URL.createObjectURL(blob);
+                        out.innerHTML = `
+                            <p><b>Original:</b> ${formatBytes(file.size)} (${img.width}×${img.height})</p>
+                            <p style="color:var(--green-live);"><b>Compressed:</b> ${formatBytes(blob.size)} (${targetW}×${targetH})</p>
+                            <img src="${url}" style="max-height:180px;"><br>
+                            <a href="${url}" download="compressed-${escapeHtmlText(file.name.replace(/\.[^.]+$/, ''))}.jpg" class="btn btn-primary-light" style="margin-top:8px;">⬇️ DOWNLOAD COMPRESSED IMAGE</a>
+                        `;
+                    }, 'image/jpeg', qualityPct / 100);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // --- AGE & BIRTHDAY CALCULATOR ---
+        function calculateExactAge() {
+            const dobVal = document.getElementById('dobInput').value;
+            const out = document.getElementById('ageCalcResult');
+            if (!dobVal) {
+                alert("Please select your date of birth!");
+                return;
+            }
+
+            const dob = new Date(dobVal + 'T00:00:00');
+            const now = new Date();
+            if (dob > now) {
+                out.style.display = 'block';
+                out.innerHTML = `<span style="color:#ff4444;">Date of birth cannot be in the future!</span>`;
+                return;
+            }
+
+            let years = now.getFullYear() - dob.getFullYear();
+            let months = now.getMonth() - dob.getMonth();
+            let days = now.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months -= 1;
+                const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+                days += prevMonthDays;
+            }
+            if (months < 0) {
+                years -= 1;
+                months += 12;
+            }
+
+            let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+            const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (nextBday < todayMidnight) {
+                nextBday = new Date(now.getFullYear() + 1, dob.getMonth(), dob.getDate());
+            }
+            const daysUntilBday = Math.round((nextBday - todayMidnight) / (1000 * 60 * 60 * 24));
+
+            out.style.display = 'block';
+            out.innerHTML = `
+                <div style="font-size:1.15rem; font-weight:800; color:var(--green-live); margin-bottom:8px;">
+                    ${years} Years, ${months} Months, ${days} Days
+                </div>
+                <div>🎂 Next Birthday in: <b>${daysUntilBday === 0 ? 'Today! 🎉' : daysUntilBday + ' days'}</b></div>
+            `;
+        }
+
+        // --- STOPWATCH & COUNTDOWN TIMER ---
+        let swInterval = null;
+        let swElapsedMs = 0;
+        let swStartPerf = 0;
+        let swLapNum = 0;
+
+        function formatStopwatch(ms) {
+            const totalTenths = Math.floor(ms / 100);
+            const tenths = totalTenths % 10;
+            const totalSecs = Math.floor(totalTenths / 10);
+            const secs = totalSecs % 60;
+            const mins = Math.floor(totalSecs / 60) % 60;
+            const hrs = Math.floor(totalSecs / 3600);
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(hrs)}:${pad(mins)}:${pad(secs)}.${tenths}`;
+        }
+
+        function startStopwatch() {
+            if (swInterval) return;
+            swStartPerf = performance.now() - swElapsedMs;
+            swInterval = setInterval(() => {
+                swElapsedMs = performance.now() - swStartPerf;
+                document.getElementById('swDisplay').innerText = formatStopwatch(swElapsedMs);
+            }, 100);
+        }
+
+        function lapStopwatch() {
+            if (swElapsedMs <= 0) return;
+            swLapNum += 1;
+            const lapsEl = document.getElementById('swLaps');
+            lapsEl.innerHTML = `<div>Lap #${swLapNum}: <b>${formatStopwatch(swElapsedMs)}</b></div>` + lapsEl.innerHTML;
+        }
+
+        function resetStopwatch() {
+            clearInterval(swInterval);
+            swInterval = null;
+            swElapsedMs = 0;
+            swLapNum = 0;
+            const disp = document.getElementById('swDisplay');
+            const laps = document.getElementById('swLaps');
+            if (disp) disp.innerText = '00:00:00.0';
+            if (laps) laps.innerHTML = '';
+        }
+
+        let cdInterval = null;
+        let cdRemainingSec = 60;
+
+        function renderCountdownText(sec) {
+            const m = Math.floor(sec / 60);
+            const s = sec % 60;
+            document.getElementById('cdDisplay').innerText = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+        }
+
+        function startCountdown() {
+            if (cdInterval) return;
+            if (cdRemainingSec <= 0) {
+                const mins = Math.max(0, parseInt(document.getElementById('cdMinutes').value) || 0);
+                const secs = Math.min(59, Math.max(0, parseInt(document.getElementById('cdSeconds').value) || 0));
+                cdRemainingSec = mins * 60 + secs;
+            }
+            if (cdRemainingSec <= 0) {
+                alert("Enter a duration greater than 0!");
+                return;
+            }
+            renderCountdownText(cdRemainingSec);
+            cdInterval = setInterval(() => {
+                cdRemainingSec -= 1;
+                if (cdRemainingSec <= 0) {
+                    clearInterval(cdInterval);
+                    cdInterval = null;
+                    cdRemainingSec = 0;
+                    renderCountdownText(0);
+                    alert("⏰ Countdown Timer Finished!");
+                } else {
+                    renderCountdownText(cdRemainingSec);
+                }
+            }, 1000);
+        }
+
+        function resetCountdown() {
+            clearInterval(cdInterval);
+            cdInterval = null;
+            const minsEl = document.getElementById('cdMinutes');
+            const secsEl = document.getElementById('cdSeconds');
+            const mins = minsEl ? (parseInt(minsEl.value) || 0) : 1;
+            const secs = secsEl ? (parseInt(secsEl.value) || 0) : 0;
+            cdRemainingSec = Math.max(0, mins * 60 + secs);
+            if (document.getElementById('cdDisplay')) {
+                renderCountdownText(cdRemainingSec);
+            }
         }
 
         // --- DILSHAN WEATHER LOGIC ---
