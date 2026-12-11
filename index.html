@@ -7,34 +7,19 @@
     <!-- Manifest File Link -->
     <link rel="manifest" href="manifest.json">
     <style>
-        /* Default Dark Mode Theme Variables */
+        /* Dark Mode Only Theme Variables */
         :root {
             --bg-color: #000000;
-            --bg-overlay: rgba(0, 0, 0, 0.72);
-            --card-bg: rgba(10, 10, 10, 0.86);
-            --inner-box: rgba(18, 18, 18, 0.9);
+            --bg-overlay: rgba(0, 0, 0, 0.78);
+            --card-bg: #0c0c0c;
+            --inner-box: #161616;
             --border-color: #262626;
             --text-main: #ffffff;
             --text-sub: #a0a0a0;
             --green-live: #00ff66;
-            --btn-bg: rgba(24, 24, 24, 0.95);
-            --btn-hover: #2a2a2a;
-            --watermark-opacity: 0.08;
-        }
-
-        /* Light Mode Theme Variables */
-        [data-theme="light"] {
-            --bg-color: #f4f4f9;
-            --bg-overlay: rgba(244, 244, 249, 0.85);
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --inner-box: rgba(234, 234, 234, 0.92);
-            --border-color: #d5d5d5;
-            --text-main: #111111;
-            --text-sub: #555555;
-            --green-live: #00aa44;
-            --btn-bg: #e4e4e4;
-            --btn-hover: #d0d0d0;
-            --watermark-opacity: 0.05;
+            --btn-bg: #181818;
+            --btn-hover: #282828;
+            --watermark-opacity: 0.06;
         }
 
         * {
@@ -42,7 +27,6 @@
             margin: 0;
             padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
         }
 
         body {
@@ -51,15 +35,14 @@
             background-size: cover;
             background-position: center center;
             background-repeat: no-repeat;
-            background-attachment: fixed;
             color: var(--text-main);
             overflow-x: hidden;
-            padding-bottom: 100px;
+            padding-bottom: 50px;
             position: relative;
             min-height: 100vh;
         }
 
-        /* Watermark Background Text */
+        /* Watermark Background Text (GPU friendly transform only) */
         .bg-watermark-container {
             position: fixed;
             top: 45%;
@@ -80,18 +63,18 @@
             text-transform: uppercase;
             letter-spacing: 6px;
             padding-left: 100%;
-            animation: watermarkMove 20s linear infinite;
+            will-change: transform;
+            animation: watermarkMove 24s linear infinite;
         }
 
         @keyframes watermarkMove {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
         }
 
         /* Top Announcement Marquee */
         .top-marquee {
             background: var(--card-bg);
-            backdrop-filter: blur(8px);
             color: var(--text-sub);
             padding: 8px 0;
             white-space: nowrap;
@@ -107,12 +90,13 @@
         .top-marquee-content {
             display: inline-block;
             padding-left: 100%;
-            animation: marquee 16s linear infinite;
+            will-change: transform;
+            animation: marquee 18s linear infinite;
         }
 
         @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-100%); }
+            0% { transform: translate3d(0, 0, 0); }
+            100% { transform: translate3d(-100%, 0, 0); }
         }
 
         /* Responsive Container: Mobile first + PC / Desktop wide layout */
@@ -133,7 +117,7 @@
 
             .overview-grid {
                 display: grid;
-                grid-template-columns: 1.2fr 0.8fr;
+                grid-template-columns: 1fr 1fr;
                 gap: 20px;
                 align-items: start;
             }
@@ -154,10 +138,6 @@
                 flex-direction: column;
                 justify-content: space-between;
             }
-
-            .feature-box {
-                height: 360px !important;
-            }
         }
 
         @media (min-width: 1120px) {
@@ -168,16 +148,12 @@
             #toolsListContainer {
                 grid-template-columns: repeat(3, 1fr);
             }
-
-            .feature-box {
-                height: 420px !important;
-            }
         }
 
-        /* Navigation Bar with Menu & Theme Toggle */
+        /* Navigation Bar with Menu */
         .nav-header {
             display: flex;
-            justify-content: space-between;
+            justify-content: flex-start;
             align-items: center;
             margin-bottom: 15px;
             gap: 10px;
@@ -185,7 +161,6 @@
 
         .menu-toggle-btn {
             background: var(--card-bg);
-            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             padding: 8px 14px;
@@ -195,43 +170,24 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
-        }
-
-        .theme-btn {
-            background: var(--card-bg);
-            backdrop-filter: blur(8px);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            padding: 8px 14px;
-            border-radius: 20px;
-            cursor: pointer;
-            font-size: 0.8rem;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
         /* Slide-out Drawer Overlay & Menu */
         .drawer-overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7);
+            background: rgba(0,0,0,0.75);
             z-index: 200;
             display: none;
-            backdrop-filter: blur(4px);
         }
 
         .drawer-menu {
             position: fixed;
             top: 0; left: -280px; width: 280px; height: 100%;
             background: var(--card-bg);
-            backdrop-filter: blur(12px);
             border-right: 1px solid var(--border-color);
             z-index: 201;
-            transition: left 0.3s ease;
+            transition: left 0.25s ease;
             padding: 20px;
             overflow-y: auto;
         }
@@ -273,13 +229,11 @@
             width: 100%;
             padding: 14px 18px;
             background: var(--card-bg);
-            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             border-radius: 30px;
             color: var(--text-main);
             font-size: 0.9rem;
             outline: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
         }
 
         .search-input:focus {
@@ -291,7 +245,6 @@
             text-align: center;
             padding: 25px 15px;
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             margin-bottom: 20px;
@@ -307,7 +260,6 @@
             object-fit: cover;
             border-radius: 50%;
             border: 2px solid var(--border-color);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
         }
 
         header h1 {
@@ -332,28 +284,6 @@
             letter-spacing: 0.8px;
             text-transform: uppercase;
             cursor: pointer;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-        }
-
-        /* Video Feature Box */
-        .feature-box {
-            width: 100%;
-            height: 220px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 18px;
-            overflow: hidden;
-            margin-bottom: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .feature-box video {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
         }
 
         /* General Section Title */
@@ -366,7 +296,6 @@
             align-items: center;
             gap: 8px;
             letter-spacing: 0.5px;
-            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
         }
 
         .section-title::before {
@@ -381,12 +310,10 @@
         /* Cards Layout */
         .card {
             background: var(--card-bg);
-            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: 20px;
             margin-bottom: 16px;
-            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
         }
 
         .card h3 {
@@ -418,7 +345,7 @@
             text-decoration: none;
             border-radius: 10px;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
             letter-spacing: 1px;
             text-transform: uppercase;
         }
@@ -441,7 +368,6 @@
 
         .btn-back {
             background: var(--card-bg);
-            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             width: auto;
@@ -473,7 +399,6 @@
             background: var(--green-live);
             border-radius: 50%;
             display: inline-block;
-            box-shadow: 0 0 8px var(--green-live);
         }
 
         .uptime-grid {
@@ -698,7 +623,7 @@
             height: 100%;
             width: 0%;
             background: var(--text-main);
-            transition: width 0.25s ease;
+            transition: width 0.2s ease;
         }
 
         .tt-meta-card {
@@ -811,39 +736,6 @@
             accent-color: #111111;
         }
 
-        /* Floating Audio Controller */
-        .floating-audio {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 100;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 40px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            width: calc(100% - 40px);
-            max-width: 460px;
-            backdrop-filter: blur(12px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-        }
-
-        .audio-title {
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: var(--text-main);
-            white-space: nowrap;
-        }
-
-        .floating-audio audio {
-            height: 28px;
-            width: 100%;
-            outline: none;
-        }
-
         /* Footer Marquee & Info */
         .bottom-marquee {
             text-align: center;
@@ -905,7 +797,6 @@
         <!-- Top Navigation Bar -->
         <div class="nav-header">
             <button class="menu-toggle-btn" onclick="openDrawerMenu()">☰</button>
-            <button class="theme-btn" onclick="toggleTheme()" id="themeToggleBtn">☀️ Light Mode</button>
         </div>
 
         <!-- Smart Search Bar Component -->
@@ -926,13 +817,8 @@
 
             <div class="overview-grid">
                 <div>
-                    <!-- Video Feature Container -->
-                    <div class="feature-box">
-                        <video id="featureVideo" src="https://github.com/chamidudilshan7878-lgtm/Dilshan/raw/refs/heads/main/video.mp4" autoplay loop muted playsinline></video>
-                    </div>
-
                     <!-- Owner Contact Section -->
-                    <div class="section-title" style="margin-top: 10px;">👑 OWNER CONTACT</div>
+                    <div class="section-title" style="margin-top: 0;">👑 OWNER CONTACT</div>
                     <div class="card">
                         <h3>Contact Dilshan</h3>
                         <p>Reach out directly for inquiries, custom tools, or support via Telegram below.</p>
@@ -1879,14 +1765,6 @@
 
     </div>
 
-    <!-- Floating Audio Player Bar -->
-    <div class="floating-audio">
-        <span class="audio-title">🎵 REVENGE</span>
-        <audio controls loop preload="auto">
-            <source src="song.mp3" type="audio/mpeg">
-        </audio>
-    </div>
-
     <div class="bottom-marquee">
         POWERED BY DILSHAN DEV • ALL RIGHTS RESERVED
     </div>
@@ -1896,12 +1774,10 @@
     </footer>
 
     <script>
-        // Fix: Configure PDF.js worker source
         if (window.pdfjsLib) {
             pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
         }
 
-        // Service Worker Registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js')
@@ -1982,19 +1858,12 @@
             }
         }
 
-        // Auto-recover video
-        const featureVideo = document.getElementById('featureVideo');
-        if (featureVideo) {
-            featureVideo.addEventListener('stalled', () => {
-                featureVideo.load();
-                featureVideo.play().catch(() => {});
-            });
-            featureVideo.addEventListener('pause', () => {
-                if (!featureVideo.seeking) {
-                    featureVideo.play().catch(() => {});
-                }
-            });
-        }
+        window.addEventListener('DOMContentLoaded', () => {
+            updateUnitOptions();
+            fetchLiveRates();
+            renderQrTypeFields();
+            checkInstalledAppsStatus();
+        });
 
         // Drawer Menu Functions
         function openDrawerMenu() {
@@ -2029,34 +1898,6 @@
                 noRes.style.display = (visibleCount === 0) ? 'block' : 'none';
             }
         }
-
-        // Theme Toggle Logic
-        function toggleTheme() {
-            const html = document.documentElement;
-            const btn = document.getElementById('themeToggleBtn');
-            if (html.getAttribute('data-theme') === 'light') {
-                html.removeAttribute('data-theme');
-                btn.innerHTML = '☀️ Light Mode';
-                localStorage.setItem('theme', 'dark');
-            } else {
-                html.setAttribute('data-theme', 'light');
-                btn.innerHTML = '🌙 Dark Mode';
-                localStorage.setItem('theme', 'light');
-            }
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedTheme = localStorage.getItem('theme');
-            const btn = document.getElementById('themeToggleBtn');
-            if (savedTheme === 'light') {
-                document.documentElement.setAttribute('data-theme', 'light');
-                btn.innerHTML = '🌙 Dark Mode';
-            }
-            updateUnitOptions();
-            fetchLiveRates();
-            renderQrTypeFields();
-            checkInstalledAppsStatus();
-        });
 
         function stopCameraStream() {
             const camVideo = document.getElementById('camVideo');
@@ -3178,7 +3019,7 @@
                     const cvs = document.createElement('canvas');
                     const ctx = cvs.getContext('2d');
                     cvs.width = img.width; cvs.height = img.height;
-                    cvs.drawImage(img, 0, 0);
+                    ctx.drawImage(img, 0, 0);
                     const imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
                     const data = imgData.data;
                     for (let i = 0; i < data.length; i += 4) {
@@ -3270,7 +3111,7 @@
             document.getElementById('colorValuesOut').innerHTML = `<b>HEX:</b> ${hex}<br><b>RGB:</b> rgb(${r}, ${g}, ${b})`;
         }
 
-        // Safe Calculator Logic (Replaces unsafe eval)
+        // Safe Calculator Logic
         let calcVal = "";
         function calcInput(v) {
             calcVal += v;
