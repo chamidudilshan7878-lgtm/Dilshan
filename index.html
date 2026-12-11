@@ -10,23 +10,25 @@
         /* Default Dark Mode Theme Variables */
         :root {
             --bg-color: #000000;
-            --card-bg: #0a0a0a;
-            --inner-box: #121212;
-            --border-color: #1f1f1f;
+            --bg-overlay: rgba(0, 0, 0, 0.72);
+            --card-bg: rgba(10, 10, 10, 0.86);
+            --inner-box: rgba(18, 18, 18, 0.9);
+            --border-color: #262626;
             --text-main: #ffffff;
-            --text-sub: #888888;
+            --text-sub: #a0a0a0;
             --green-live: #00ff66;
-            --btn-bg: #181818;
-            --btn-hover: #252525;
-            --watermark-opacity: 0.12;
+            --btn-bg: rgba(24, 24, 24, 0.95);
+            --btn-hover: #2a2a2a;
+            --watermark-opacity: 0.08;
         }
 
         /* Light Mode Theme Variables */
         [data-theme="light"] {
             --bg-color: #f4f4f9;
-            --card-bg: #ffffff;
-            --inner-box: #eaeaea;
-            --border-color: #dddddd;
+            --bg-overlay: rgba(244, 244, 249, 0.85);
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --inner-box: rgba(234, 234, 234, 0.92);
+            --border-color: #d5d5d5;
             --text-main: #111111;
             --text-sub: #555555;
             --green-live: #00aa44;
@@ -45,10 +47,16 @@
 
         body {
             background-color: var(--bg-color);
+            background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('38077.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             color: var(--text-main);
             overflow-x: hidden;
             padding-bottom: 100px;
             position: relative;
+            min-height: 100vh;
         }
 
         /* Watermark Background Text */
@@ -83,6 +91,7 @@
         /* Top Announcement Marquee */
         .top-marquee {
             background: var(--card-bg);
+            backdrop-filter: blur(8px);
             color: var(--text-sub);
             padding: 8px 0;
             white-space: nowrap;
@@ -125,6 +134,7 @@
 
         .menu-toggle-btn {
             background: var(--card-bg);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             padding: 8px 14px;
@@ -134,11 +144,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
         .theme-btn {
             background: var(--card-bg);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             padding: 8px 14px;
@@ -149,7 +160,7 @@
             display: flex;
             align-items: center;
             gap: 6px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         }
 
         /* Slide-out Drawer Overlay & Menu */
@@ -166,6 +177,7 @@
             position: fixed;
             top: 0; left: -280px; width: 280px; height: 100%;
             background: var(--card-bg);
+            backdrop-filter: blur(12px);
             border-right: 1px solid var(--border-color);
             z-index: 201;
             transition: left 0.3s ease;
@@ -210,12 +222,13 @@
             width: 100%;
             padding: 14px 18px;
             background: var(--card-bg);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             border-radius: 30px;
             color: var(--text-main);
             font-size: 0.9rem;
             outline: none;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.25);
         }
 
         .search-input:focus {
@@ -227,6 +240,7 @@
             text-align: center;
             padding: 25px 15px;
             background: var(--card-bg);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             margin-bottom: 20px;
@@ -242,7 +256,7 @@
             object-fit: cover;
             border-radius: 50%;
             border: 2px solid var(--border-color);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
         }
 
         header h1 {
@@ -301,6 +315,7 @@
             align-items: center;
             gap: 8px;
             letter-spacing: 0.5px;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
         }
 
         .section-title::before {
@@ -315,10 +330,12 @@
         /* Cards Layout */
         .card {
             background: var(--card-bg);
+            backdrop-filter: blur(10px);
             border: 1px solid var(--border-color);
             border-radius: 18px;
             padding: 20px;
             margin-bottom: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.25);
         }
 
         .card h3 {
@@ -372,7 +389,8 @@
         }
 
         .btn-back {
-            background: transparent;
+            background: var(--card-bg);
+            backdrop-filter: blur(8px);
             border: 1px solid var(--border-color);
             color: var(--text-main);
             width: auto;
@@ -382,7 +400,7 @@
         }
 
         .btn-danger {
-            background: rgba(255, 0, 0, 0.1);
+            background: rgba(255, 0, 0, 0.15);
             border-color: #ff4444;
             color: #ff4444;
             margin-top: 10px;
@@ -518,9 +536,7 @@
             scrollbar-width: none;
         }
 
-        .w-chips::-webkit-scrollbar {
-            display: none;
-        }
+        .w-chips::-webkit-scrollbar { display: none; }
 
         .w-chip {
             background: var(--inner-box);
@@ -534,9 +550,7 @@
             cursor: pointer;
         }
 
-        .w-chip:hover {
-            border-color: var(--text-main);
-        }
+        .w-chip:hover { border-color: var(--text-main); }
 
         .w-stats-grid {
             display: grid;
@@ -561,9 +575,7 @@
             scrollbar-width: none;
         }
 
-        .w-hourly-row::-webkit-scrollbar {
-            display: none;
-        }
+        .w-hourly-row::-webkit-scrollbar { display: none; }
 
         .w-hour-card {
             min-width: 68px;
@@ -682,9 +694,7 @@
             display: inline-block;
         }
 
-        .tt-see-more-btn:hover {
-            color: var(--text-main);
-        }
+        .tt-see-more-btn:hover { color: var(--text-main); }
 
         .tt-stats-grid {
             display: grid;
@@ -764,8 +774,8 @@
             gap: 12px;
             width: calc(100% - 40px);
             max-width: 420px;
-            backdrop-filter: blur(10px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.4);
         }
 
         .audio-title {
@@ -791,13 +801,17 @@
             border-top: 1px solid var(--border-color);
             letter-spacing: 1px;
             font-weight: 700;
+            position: relative;
+            z-index: 5;
         }
 
         footer {
             text-align: center;
-            margin-top: 15px;
+            margin-top: 10px;
             color: var(--text-sub);
             font-size: 0.75rem;
+            position: relative;
+            z-index: 5;
         }
     </style>
     <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
@@ -827,9 +841,9 @@
             <span class="close-drawer" onclick="closeDrawerMenu()">✕</span>
         </div>
         <div class="drawer-links">
-            <a href="#" onclick="closeDrawerMenu(); openToolDashboard('weatherTool');">🌤️ Dilshan Weather</a>
-            <a href="#" onclick="closeDrawerMenu(); scrollToTools();">🛠️ All Tools</a>
-            <a href="https://t.me/DILSHAN7878" target="_blank">✈️ Telegram Support</a>
+            <a href="#" onclick="closeDrawerMenu(); openToolDashboard('weatherTool'); return false;">🌤️ Dilshan Weather</a>
+            <a href="#" onclick="closeDrawerMenu(); scrollToTools(); return false;">🛠️ All Tools</a>
+            <a href="https://t.me/DILSHAN7878" target="_blank" rel="noopener noreferrer">✈️ Telegram Support</a>
         </div>
     </div>
 
@@ -850,11 +864,11 @@
         <div id="mainHubDashboard">
             
             <header>
-                <img src="icon-192.png" alt="Dilshan Logo" class="app-logo">
+                <img src="icon-192.png" onerror="this.src='38077.jpg'" alt="Dilshan Logo" class="app-logo">
                 <h1>DILSHAN ALL IN ONE</h1>
             </header>
 
-            <!-- Smart App Install Button (Hidden when installed, shows when uninstalled) -->
+            <!-- Smart App Install Button -->
             <button id="installAppBtn" class="install-app-btn" onclick="installPwaApp()">📲 INSTALL APP</button>
 
             <!-- Video Feature Container -->
@@ -881,15 +895,15 @@
                         <div class="uptime-lbl">Days</div>
                     </div>
                     <div class="uptime-box">
-                        <div class="uptime-num" id="upHours">5</div>
+                        <div class="uptime-num" id="upHours">0</div>
                         <div class="uptime-lbl">Hours</div>
                     </div>
                     <div class="uptime-box">
-                        <div class="uptime-num" id="upMins">50</div>
+                        <div class="uptime-num" id="upMins">0</div>
                         <div class="uptime-lbl">Minutes</div>
                     </div>
                     <div class="uptime-box">
-                        <div class="uptime-num" id="upSecs">16</div>
+                        <div class="uptime-num" id="upSecs">0</div>
                         <div class="uptime-lbl">Seconds</div>
                     </div>
                 </div>
@@ -903,7 +917,7 @@
             <div class="card">
                 <h3>Contact Dilshan</h3>
                 <p>Reach out directly for inquiries, custom tools, or support via Telegram below.</p>
-                <a href="https://t.me/DILSHAN7878" target="_blank" class="btn">✈️ TELEGRAM (@DILSHAN7878)</a>
+                <a href="https://t.me/DILSHAN7878" target="_blank" rel="noopener noreferrer" class="btn">✈️ TELEGRAM (@DILSHAN7878)</a>
             </div>
 
             <!-- Utility Tools Section -->
@@ -1081,7 +1095,7 @@
 
         </div>
 
-        <!-- SEPARATE TOOL DASHBOARDS (Hidden Views) -->
+        <!-- SEPARATE TOOL DASHBOARDS -->
 
         <!-- DILSHAN WEATHER TOOL VIEW -->
         <div id="weatherTool" class="tool-dashboard-view">
@@ -1404,7 +1418,7 @@
             <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
             <div class="card">
                 <h3>🖼️ Background Remover</h3>
-                <p>Upload an image to process transparency.</p>
+                <p>Upload an image to process white-background transparency.</p>
                 <input type="file" id="bgInput" accept="image/*">
                 <button class="btn" onclick="processBgRemove()">REMOVE BACKGROUND</button>
                 <div id="bgResult" class="res-output" style="display:none;"></div>
@@ -1476,7 +1490,7 @@
             </div>
         </div>
 
-        <!-- Existing Tools Dashboards -->
+        <!-- Calculator Dashboard -->
         <div id="calcTool" class="tool-dashboard-view">
             <button class="btn btn-back" onclick="closeToolDashboard()">← BACK TO DASHBOARD</button>
             <div class="card">
@@ -1627,7 +1641,7 @@
 
                 <div style="margin-top:20px; padding-top:14px; border-top:1px solid var(--border-color); font-size:0.78rem; color:var(--text-sub);">
                     <div style="font-weight:700; color:var(--text-main); margin-bottom:4px;">Powered By Dilshan</div>
-                    <a href="https://t.me/DILSHAN7878" target="_blank" style="color:var(--text-sub); text-decoration:none;">Contact Owner</a>
+                    <a href="https://t.me/DILSHAN7878" target="_blank" rel="noopener noreferrer" style="color:var(--text-sub); text-decoration:none;">Contact Owner</a>
                 </div>
             </div>
         </div>
@@ -1682,16 +1696,21 @@
     </footer>
 
     <script>
+        // Fix: Configure PDF.js worker source
+        if (window.pdfjsLib) {
+            pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+        }
+
         // Service Worker Registration
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('sw.js')
-                    .then(reg => console.log('Service Worker registered!'))
+                    .then(() => console.log('Service Worker registered!'))
                     .catch(err => console.log('Service Worker failed:', err));
             });
         }
 
-        // Smart App Install Button State (Native PWA Popup + Auto Hide/Show)
+        // Smart App Install Button State
         let deferredInstallPrompt = null;
         const installAppBtn = document.getElementById('installAppBtn');
         const standaloneMediaQuery = window.matchMedia('(display-mode: standalone)');
@@ -1708,11 +1727,7 @@
 
         function refreshInstallButtonVisibility() {
             if (!installAppBtn) return;
-            if (isAppInstalled()) {
-                installAppBtn.style.display = 'none';
-            } else {
-                installAppBtn.style.display = 'block';
-            }
+            installAppBtn.style.display = isAppInstalled() ? 'none' : 'block';
         }
 
         async function checkInstalledAppsStatus() {
@@ -1767,16 +1782,16 @@
             }
         }
 
-        // Auto-recover video if it gets stuck / pauses unexpectedly
+        // Auto-recover video
         const featureVideo = document.getElementById('featureVideo');
         if (featureVideo) {
             featureVideo.addEventListener('stalled', () => {
                 featureVideo.load();
-                featureVideo.play().catch(e => console.log("Video autoplay blocked:", e));
+                featureVideo.play().catch(() => {});
             });
             featureVideo.addEventListener('pause', () => {
                 if (!featureVideo.seeking) {
-                    featureVideo.play().catch(e => console.log("Video resume blocked:", e));
+                    featureVideo.play().catch(() => {});
                 }
             });
         }
@@ -1796,17 +1811,13 @@
             document.getElementById('toolsSectionTitle').scrollIntoView({ behavior: 'smooth' });
         }
 
-        // Smart Partial Match / Fuzzy Tool Search Filter
+        // Tool Search Filter
         function filterTools() {
-            let q = document.getElementById('toolSearchInput').value.toLowerCase().trim();
-            let items = document.querySelectorAll('.tool-item');
+            const q = document.getElementById('toolSearchInput').value.toLowerCase().trim();
+            const items = document.querySelectorAll('.tool-item');
             items.forEach(item => {
-                let txt = item.innerText.toLowerCase();
-                if(q === "" || txt.includes(q)) {
-                    item.style.display = 'block';
-                } else {
-                    item.style.display = 'none';
-                }
+                const txt = item.innerText.toLowerCase();
+                item.style.display = (q === "" || txt.includes(q)) ? 'block' : 'none';
             });
         }
 
@@ -1838,7 +1849,16 @@
             checkInstalledAppsStatus();
         });
 
-        // Reset a specific tool cleanly when exiting back to dashboard
+        function stopCameraStream() {
+            const camVideo = document.getElementById('camVideo');
+            if (camVideo && camVideo.srcObject) {
+                camVideo.srcObject.getTracks().forEach(track => track.stop());
+                camVideo.srcObject = null;
+                camVideo.style.display = 'none';
+            }
+        }
+
+        // Reset a specific tool cleanly
         function resetToolState(toolId) {
             const view = document.getElementById(toolId);
             if (!view) return;
@@ -1847,12 +1867,7 @@
                 window.speechSynthesis.cancel();
             }
 
-            const camVideo = document.getElementById('camVideo');
-            if (camVideo && camVideo.srcObject) {
-                camVideo.srcObject.getTracks().forEach(track => track.stop());
-                camVideo.srcObject = null;
-                camVideo.style.display = 'none';
-            }
+            stopCameraStream();
 
             view.querySelectorAll('video, audio').forEach(media => {
                 media.pause();
@@ -1861,11 +1876,7 @@
             });
 
             view.querySelectorAll('input[type="text"], input[type="email"], input[type="file"], textarea').forEach(el => {
-                if (el.id === 'passPrefix') {
-                    el.value = 'Dilshan#';
-                } else {
-                    el.value = '';
-                }
+                el.value = (el.id === 'passPrefix') ? 'Dilshan#' : '';
             });
 
             view.querySelectorAll('input[type="number"]').forEach(el => {
@@ -2128,7 +2139,6 @@
             const todayUv = wLastData.daily && wLastData.daily.uv_index_max ? wLastData.daily.uv_index_max[0] : '--';
             document.getElementById('wValUv').innerText = todayUv;
 
-            // Hourly Forecast (Next 12 hours)
             const hourlyBox = document.getElementById('wHourlyContainer');
             hourlyBox.innerHTML = '';
             if (wLastData.hourly && wLastData.hourly.time) {
@@ -2150,7 +2160,6 @@
                 }
             }
 
-            // 7-Day Forecast
             const dailyBox = document.getElementById('wDailyContainer');
             dailyBox.innerHTML = '';
             if (wLastData.daily && wLastData.daily.time) {
@@ -2177,17 +2186,22 @@
 
         // System Uptime Clock
         function updateUptime() {
-            let start = new Date("2026-11-07T08:30:00");
-            let now = new Date();
+            const start = new Date("2026-11-07T08:30:00");
+            const now = new Date();
             let diff = now - start;
-            if(diff < 0) diff = 0;
+            if (diff < 0) diff = 0;
 
-            let years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
-            let months = Math.floor((diff % (1000 * 60 * 60 * 24 * 365.25)) / (1000 * 60 * 60 * 24 * 30.44));
-            let days = Math.floor((diff % (1000 * 60 * 60 * 24 * 30.44)) / (1000 * 60 * 60 * 24));
-            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            let mins = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-            let secs = Math.floor((diff % (1000 * 60)) / 1000);
+            const totalSeconds = Math.floor(diff / 1000);
+            const totalMinutes = Math.floor(totalSeconds / 60);
+            const totalHours = Math.floor(totalMinutes / 60);
+            const totalDays = Math.floor(totalHours / 24);
+
+            const years = Math.floor(totalDays / 365);
+            const months = Math.floor((totalDays % 365) / 30);
+            const days = (totalDays % 365) % 30;
+            const hours = totalHours % 24;
+            const mins = totalMinutes % 60;
+            const secs = totalSeconds % 60;
 
             document.getElementById('upYears').innerText = years;
             document.getElementById('upMonths').innerText = months;
@@ -2201,60 +2215,60 @@
 
         // --- MP4 to MP3 Converter Tool Logic ---
         function convertLocalMp4ToMp3() {
-            let fileInput = document.getElementById('mp4FileInput');
-            let out = document.getElementById('mp4ToMp3Result');
+            const fileInput = document.getElementById('mp4FileInput');
+            const out = document.getElementById('mp4ToMp3Result');
 
-            if(!fileInput.files || fileInput.files.length === 0) {
+            if (!fileInput.files || fileInput.files.length === 0) {
                 alert("Please select an MP4 video file first!");
                 return;
             }
 
-            let file = fileInput.files[0];
+            const file = fileInput.files[0];
             out.style.display = 'block';
             out.innerHTML = "⏳ Processing video and extracting audio track...";
 
-            let videoUrl = URL.createObjectURL(file);
-            let audioElem = document.createElement('audio');
+            const videoUrl = URL.createObjectURL(file);
+            const audioElem = document.createElement('audio');
             audioElem.src = videoUrl;
             audioElem.controls = true;
 
             try {
-                let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                let source = audioCtx.createMediaElementSource(audioElem);
-                let dest = audioCtx.createMediaStreamDestination();
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioCtx.createMediaElementSource(audioElem);
+                const dest = audioCtx.createMediaStreamDestination();
                 source.connect(dest);
                 source.connect(audioCtx.destination);
 
-                let mediaRecorder = new MediaRecorder(dest.stream);
-                let chunks = [];
+                const mediaRecorder = new MediaRecorder(dest.stream);
+                const chunks = [];
 
                 mediaRecorder.ondataavailable = e => chunks.push(e.data);
                 mediaRecorder.onstop = () => {
-                    let blob = new Blob(chunks, { type: 'audio/mp3' });
-                    let mp3Url = URL.createObjectURL(blob);
-                    let originalName = file.name.substring(0, file.name.lastIndexOf('.')) || 'audio';
+                    const blob = new Blob(chunks, { type: 'audio/mp3' });
+                    const mp3Url = URL.createObjectURL(blob);
+                    const originalName = file.name.substring(0, file.name.lastIndexOf('.')) || 'audio';
                     
                     out.innerHTML = `
                         <p style="color:var(--green-live); font-weight:bold;">✅ MP3 Audio Extracted Successfully!</p>
                         <audio controls src="${mp3Url}" style="width:100%; margin:10px 0;"></audio>
-                        <a href="${mp3Url}" download="${originalName}.mp3" class="btn" style="margin-top:10px;">⬇️ DOWNLOAD MP3 AUDIO</a>
+                        <a href="${mp3Url}" download="${escapeHtmlText(originalName)}.mp3" class="btn" style="margin-top:10px;">⬇️ DOWNLOAD MP3 AUDIO</a>
                     `;
                 };
 
-                audioElem.onplay = () => mediaRecorder.start();
+                audioElem.onplay = () => {
+                    if (mediaRecorder.state === 'inactive') mediaRecorder.start();
+                };
                 audioElem.onended = () => {
                     setTimeout(() => {
-                        mediaRecorder.stop();
+                        if (mediaRecorder.state !== 'inactive') mediaRecorder.stop();
                         audioCtx.close();
-                    }, 500);
+                    }, 400);
                 };
 
-                out.innerHTML = `
-                    <p style="color:var(--green-live);">✅ Ready! Play the preview below to record/extract MP3:</p>
-                `;
+                out.innerHTML = `<p style="color:var(--green-live);">✅ Ready! Click Play below to record & extract MP3:</p>`;
                 out.appendChild(audioElem);
 
-                let extractBtn = document.createElement('button');
+                const extractBtn = document.createElement('button');
                 extractBtn.className = 'btn';
                 extractBtn.style.marginTop = '10px';
                 extractBtn.innerText = '▶️ PLAY & EXTRACT AUDIO';
@@ -2264,16 +2278,16 @@
                 };
                 out.appendChild(extractBtn);
 
-            } catch(e) {
-                out.innerHTML = `<span style="color:#ff4444;">Browser restriction on direct stream recording. You can play and download directly from the video file.</span><br><audio controls src="${videoUrl}" style="width:100%; margin-top:10px;"></audio>`;
+            } catch (e) {
+                out.innerHTML = `<span style="color:#ff4444;">Browser restriction on direct stream recording.</span><br><audio controls src="${videoUrl}" style="width:100%; margin-top:10px;"></audio>`;
             }
         }
 
-        async function convertUrlMp4ToMp3() {
-            let url = document.getElementById('mp4UrlInput').value.trim();
-            let out = document.getElementById('mp4ToMp3Result');
+        function convertUrlMp4ToMp3() {
+            const url = document.getElementById('mp4UrlInput').value.trim();
+            const out = document.getElementById('mp4ToMp3Result');
 
-            if(!url) {
+            if (!url) {
                 alert("Please paste a valid MP4 video link!");
                 return;
             }
@@ -2282,57 +2296,55 @@
             out.innerHTML = "🔍 Fetching audio stream from URL...";
 
             setTimeout(() => {
+                const safeUrl = escapeHtmlText(url);
                 out.innerHTML = `
                     <p style="color:var(--green-live); font-weight:bold;">✅ Audio Stream Ready!</p>
-                    <audio controls src="${url}" style="width:100%; margin:10px 0;"></audio>
-                    <a href="${url}" download="extracted-audio.mp3" target="_blank" class="btn" style="margin-top:10px;">⬇️ DOWNLOAD AUDIO FILE</a>
+                    <audio controls src="${safeUrl}" style="width:100%; margin:10px 0;"></audio>
+                    <a href="${safeUrl}" download="extracted-audio.mp3" target="_blank" rel="noopener noreferrer" class="btn" style="margin-top:10px;">⬇️ DOWNLOAD AUDIO FILE</a>
                 `;
-            }, 1000);
+            }, 800);
         }
 
         // --- Live Currency Converter Logic ---
         let exchangeRatesCache = {};
         async function fetchLiveRates() {
-            let out = document.getElementById('currResult');
+            const out = document.getElementById('currResult');
             out.innerText = "Connecting to live rates server...";
             try {
-                let res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
-                let data = await res.json();
+                const res = await fetch('https://api.exchangerate-api.com/v4/latest/USD');
+                const data = await res.json();
                 exchangeRatesCache = data.rates;
                 convertLiveCurrency();
-            } catch(e) {
+            } catch (e) {
                 out.innerText = "Error fetching live rates. Check internet connection.";
             }
         }
 
         function convertLiveCurrency() {
-            let amount = parseFloat(document.getElementById('currAmount').value) || 0;
-            let from = document.getElementById('currFrom').value;
-            let to = document.getElementById('currTo').value;
-            let out = document.getElementById('currResult');
+            const amount = parseFloat(document.getElementById('currAmount').value) || 0;
+            const from = document.getElementById('currFrom').value;
+            const to = document.getElementById('currTo').value;
+            const out = document.getElementById('currResult');
 
-            if(Object.keys(exchangeRatesCache).length === 0) {
+            if (Object.keys(exchangeRatesCache).length === 0) {
                 out.innerText = "Rates loading...";
                 return;
             }
 
-            let amountInUSD = amount;
-            if(from !== 'USD') {
-                amountInUSD = amount / exchangeRatesCache[from];
-            }
-            let finalVal = amountInUSD * exchangeRatesCache[to];
+            const amountInUSD = (from !== 'USD') ? (amount / exchangeRatesCache[from]) : amount;
+            const finalVal = amountInUSD * exchangeRatesCache[to];
             out.innerText = `${amount} ${from} = ${finalVal.toFixed(2)} ${to}`;
         }
 
         // --- Multi-Language Translate & Voice Studio Logic ---
         async function translateAndSpeakText() {
-            let text = document.getElementById('tvInputText').value.trim();
-            let source = document.getElementById('tvSourceLang').value;
-            let target = document.getElementById('tvTargetLang').value;
-            let translatedBox = document.getElementById('tvTranslatedBox');
-            let translatedTextElem = document.getElementById('tvTranslatedText');
+            const text = document.getElementById('tvInputText').value.trim();
+            const source = document.getElementById('tvSourceLang').value;
+            const target = document.getElementById('tvTargetLang').value;
+            const translatedBox = document.getElementById('tvTranslatedBox');
+            const translatedTextElem = document.getElementById('tvTranslatedText');
 
-            if(!text) {
+            if (!text) {
                 alert("Please enter text to translate!");
                 return;
             }
@@ -2341,31 +2353,31 @@
             translatedTextElem.innerText = "Translating...";
 
             try {
-                let url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${source}&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
-                let res = await fetch(url);
-                let data = await res.json();
-                let translated = data[0].map(item => item[0]).join("");
+                const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${source}&tl=${target}&dt=t&q=${encodeURIComponent(text)}`;
+                const res = await fetch(url);
+                const data = await res.json();
+                const translated = data[0].map(item => item[0]).join("");
                 translatedTextElem.innerText = translated;
-            } catch(e) {
+            } catch (e) {
                 translatedTextElem.innerText = "Translation error. Please try again.";
             }
         }
 
         function playTranslatedVoice() {
-            let text = document.getElementById('tvTranslatedText').innerText;
-            let lang = document.getElementById('tvTargetLang').value;
+            const text = document.getElementById('tvTranslatedText').innerText;
+            const lang = document.getElementById('tvTargetLang').value;
 
-            if(!text || text === "Translating..." || text.includes("error")) {
+            if (!text || text === "Translating..." || text.includes("error")) {
                 alert("Please translate text first!");
                 return;
             }
 
-            let langMap = { 'en': 'en-US', 'si': 'si-LK', 'ta': 'ta-IN', 'ja': 'ja-JP', 'ko': 'ko-KR' };
-            let speechLang = langMap[lang] || 'en-US';
+            const langMap = { 'en': 'en-US', 'si': 'si-LK', 'ta': 'ta-IN', 'ja': 'ja-JP', 'ko': 'ko-KR' };
+            const speechLang = langMap[lang] || 'en-US';
 
             if ('speechSynthesis' in window) {
                 window.speechSynthesis.cancel();
-                let utterance = new SpeechSynthesisUtterance(text);
+                const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = speechLang;
                 window.speechSynthesis.speak(utterance);
             } else {
@@ -2374,31 +2386,31 @@
         }
 
         async function recordTranslatedVoice() {
-            let text = document.getElementById('tvTranslatedText').innerText;
-            let lang = document.getElementById('tvTargetLang').value;
-            let out = document.getElementById('tvResult');
+            const text = document.getElementById('tvTranslatedText').innerText;
+            const lang = document.getElementById('tvTargetLang').value;
+            const out = document.getElementById('tvResult');
 
-            if(!text || text === "Translating..." || text.includes("error")) {
+            if (!text || text === "Translating..." || text.includes("error")) {
                 alert("Please translate text first!");
                 return;
             }
 
-            let langMap = { 'en': 'en-US', 'si': 'si-LK', 'ta': 'ta-IN', 'ja': 'ja-JP', 'ko': 'ko-KR' };
-            let speechLang = langMap[lang] || 'en-US';
+            const langMap = { 'en': 'en-US', 'si': 'si-LK', 'ta': 'ta-IN', 'ja': 'ja-JP', 'ko': 'ko-KR' };
+            const speechLang = langMap[lang] || 'en-US';
 
             out.style.display = 'block';
             out.innerHTML = "🎙️ Preparing audio recording...";
 
             try {
-                let audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-                let dest = audioCtx.createMediaStreamDestination();
-                let mediaRecorder = new MediaRecorder(dest.stream);
-                let chunks = [];
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const dest = audioCtx.createMediaStreamDestination();
+                const mediaRecorder = new MediaRecorder(dest.stream);
+                const chunks = [];
 
                 mediaRecorder.ondataavailable = e => chunks.push(e.data);
                 mediaRecorder.onstop = () => {
-                    let blob = new Blob(chunks, { type: 'audio/webm' });
-                    let url = URL.createObjectURL(blob);
+                    const blob = new Blob(chunks, { type: 'audio/webm' });
+                    const url = URL.createObjectURL(blob);
                     out.innerHTML = `
                         <p style="color:var(--green-live); font-weight:bold;">✅ Audio File Ready!</p>
                         <audio controls src="${url}" style="width:100%; margin:10px 0;"></audio>
@@ -2407,7 +2419,7 @@
                 };
 
                 mediaRecorder.start();
-                let utterance = new SpeechSynthesisUtterance(text);
+                const utterance = new SpeechSynthesisUtterance(text);
                 utterance.lang = speechLang;
                 utterance.onend = () => {
                     setTimeout(() => {
@@ -2419,60 +2431,56 @@
                 window.speechSynthesis.cancel();
                 window.speechSynthesis.speak(utterance);
                 out.innerHTML = "🔊 Speaking and recording audio...";
-            } catch(e) {
-                out.innerHTML = `<span style="color:#ff4444;">Direct recording not fully supported on this mobile browser. Use Play Audio instead.</span>`;
+            } catch (e) {
+                out.innerHTML = `<span style="color:#ff4444;">Direct recording not supported on this browser. Use Play Audio instead.</span>`;
             }
         }
 
-        // --- Sinhala & English Medium Past Papers Search Logic ---
+        // --- Past Papers Search Logic ---
         function searchPastPapers() {
-            let query = document.getElementById('paperQueryInput').value.trim();
-            let medium = document.getElementById('paperMedium').value;
-            let out = document.getElementById('paperResult');
+            const query = document.getElementById('paperQueryInput').value.trim();
+            const medium = document.getElementById('paperMedium').value;
+            const out = document.getElementById('paperResult');
             
-            if(!query) {
+            if (!query) {
                 alert("Please enter a subject or exam name!");
                 return;
             }
 
             out.style.display = 'block';
-            out.innerHTML = "🔍 Searching past papers database...";
+            const searchQuery = `${query} ${medium} past papers pdf sri lanka`;
+            const googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
+            const pastPapersWikiUrl = `https://pastpapers.wiki/?s=${encodeURIComponent(query)}`;
+            const agaramCenUrl = `https://www.agaram.lk/?s=${encodeURIComponent(query)}`;
 
-            let searchQuery = `${query} ${medium} past papers pdf sri lanka`;
-            let googleSearchUrl = `https://www.google.com/search?q=${encodeURIComponent(searchQuery)}`;
-            let pastPapersWikiUrl = `https://pastpapers.wiki/?s=${encodeURIComponent(query)}`;
-            let agaramCenUrl = `https://www.agaram.lk/?s=${encodeURIComponent(query)}`;
-
-            let html = `
-            <p><b>Search Results for "${query}" (${medium}):</b></p>
+            out.innerHTML = `
+            <p><b>Search Results for "${escapeHtmlText(query)}" (${escapeHtmlText(medium)}):</b></p>
             <div style="margin-top:10px;">
                 <div style="background:var(--inner-box); border:1px solid var(--border-color); border-radius:12px; padding:12px; margin-bottom:10px;">
                     <h4 style="font-size:0.9rem; color:var(--text-main); margin-bottom:4px;">🌐 Google Direct Paper Search</h4>
                     <p style="font-size:0.75rem; color:var(--text-sub); margin-bottom:8px;">Search across all official Sri Lankan school & exam databases.</p>
-                    <a href="${googleSearchUrl}" target="_blank" class="btn" style="padding:8px; font-size:0.75rem;">SEARCH ON GOOGLE</a>
+                    <a href="${googleSearchUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px; font-size:0.75rem;">SEARCH ON GOOGLE</a>
                 </div>
 
                 <div style="background:var(--inner-box); border:1px solid var(--border-color); border-radius:12px; padding:12px; margin-bottom:10px;">
                     <h4 style="font-size:0.9rem; color:var(--text-main); margin-bottom:4px;">📄 PastPapers.Wiki Repository</h4>
                     <p style="font-size:0.75rem; color:var(--text-sub); margin-bottom:8px;">Download O/L & A/L papers in Sinhala, Tamil & English mediums.</p>
-                    <a href="${pastPapersWikiUrl}" target="_blank" class="btn" style="padding:8px; font-size:0.75rem;">VISIT PASTPAPERS.WIKI</a>
+                    <a href="${pastPapersWikiUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px; font-size:0.75rem;">VISIT PASTPAPERS.WIKI</a>
                 </div>
 
                 <div style="background:var(--inner-box); border:1px solid var(--border-color); border-radius:12px; padding:12px;">
                     <h4 style="font-size:0.9rem; color:var(--text-main); margin-bottom:4px;">📚 Agaram Educational Hub</h4>
                     <p style="font-size:0.75rem; color:var(--text-sub); margin-bottom:8px;">Find term test papers and provincial papers.</p>
-                    <a href="${agaramCenUrl}" target="_blank" class="btn" style="padding:8px; font-size:0.75rem;">VISIT AGARAM.LK</a>
+                    <a href="${agaramCenUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px; font-size:0.75rem;">VISIT AGARAM.LK</a>
                 </div>
             </div>`;
-
-            out.innerHTML = html;
         }
 
         // --- Wikipedia Search Logic ---
         async function searchWikipedia() {
-            let query = document.getElementById('wikiQueryInput').value.trim();
-            let out = document.getElementById('wikiResult');
-            if(!query) {
+            const query = document.getElementById('wikiQueryInput').value.trim();
+            const out = document.getElementById('wikiResult');
+            if (!query) {
                 alert("Please enter a search term!");
                 return;
             }
@@ -2480,38 +2488,38 @@
             out.innerHTML = "🔍 Searching worldwide database...";
 
             try {
-                let response = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`);
-                let data = await response.json();
+                const response = await fetch(`https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(query)}&format=json&origin=*`);
+                const data = await response.json();
 
-                if(data.query && data.query.search.length > 0) {
+                if (data.query && data.query.search.length > 0) {
                     let html = `<p><b>Top Results from Wikipedia:</b></p><div style="margin-top:10px;">`;
                     data.query.search.slice(0, 5).forEach(item => {
-                        let title = item.title;
-                        let snippet = item.snippet.replace(/(<([^>]+)>)/ig, "");
-                        let pageUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`.replace(/%20/g, "_");
+                        const title = item.title;
+                        const snippet = item.snippet.replace(/(<([^>]+)>)/ig, "");
+                        const pageUrl = `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`.replace(/%20/g, "_");
 
                         html += `
                         <div style="background:var(--inner-box); border:1px solid var(--border-color); border-radius:12px; padding:12px; margin-bottom:12px; text-align:left;">
-                            <h4 style="font-size:0.95rem; color:var(--text-main); margin-bottom:4px;">${title}</h4>
-                            <p style="font-size:0.78rem; color:var(--text-sub); margin-bottom:8px;">${snippet}...</p>
-                            <a href="${pageUrl}" target="_blank" class="btn" style="padding:8px; font-size:0.75rem; text-align:center;">🌐 READ FULL ON WIKIPEDIA</a>
+                            <h4 style="font-size:0.95rem; color:var(--text-main); margin-bottom:4px;">${escapeHtmlText(title)}</h4>
+                            <p style="font-size:0.78rem; color:var(--text-sub); margin-bottom:8px;">${escapeHtmlText(snippet)}...</p>
+                            <a href="${pageUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px; font-size:0.75rem; text-align:center;">🌐 READ FULL ON WIKIPEDIA</a>
                         </div>`;
                     });
                     html += `</div>`;
                     out.innerHTML = html;
                 } else {
-                    out.innerHTML = `<span style="color:#ff4444;">No Wikipedia articles found for "${query}".</span>`;
+                    out.innerHTML = `<span style="color:#ff4444;">No Wikipedia articles found for "${escapeHtmlText(query)}".</span>`;
                 }
-            } catch(e) {
+            } catch (e) {
                 out.innerHTML = `<span style="color:#ff4444;">Connection error while searching Wikipedia.</span>`;
             }
         }
 
-        // --- Enhanced Global Artist & Song Search Logic with Full Song Support ---
+        // --- Global Artist & Song Search Logic ---
         async function searchGlobalSongs() {
-            let query = document.getElementById('songQueryInput').value.trim();
-            let out = document.getElementById('songResult');
-            if(!query) {
+            const query = document.getElementById('songQueryInput').value.trim();
+            const out = document.getElementById('songResult');
+            if (!query) {
                 alert("Please enter an artist name or song title!");
                 return;
             }
@@ -2519,33 +2527,32 @@
             out.innerHTML = "🔍 Searching artist catalog & tracks...";
 
             try {
-                let response = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=25`);
-                let data = await response.json();
+                const response = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(query)}&entity=song&limit=25`);
+                const data = await response.json();
 
-                if(data.results && data.results.length > 0) {
-                    let html = `<p><b>Found ${data.results.length} Tracks for "${query}":</b></p><div style="margin-top:10px;">`;
+                if (data.results && data.results.length > 0) {
+                    let html = `<p><b>Found ${data.results.length} Tracks for "${escapeHtmlText(query)}":</b></p><div style="margin-top:10px;">`;
                     data.results.forEach(track => {
-                        let title = track.trackName;
-                        let artist = track.artistName;
-                        let album = track.collectionName || "Single";
-                        let previewUrl = track.previewUrl;
-                        let coverImg = track.artworkUrl100 ? track.artworkUrl100.replace('100x100bb', '200x200bb') : '';
-                        
-                        let ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artist + " " + title + " full song audio")}`;
+                        const title = track.trackName;
+                        const artist = track.artistName;
+                        const album = track.collectionName || "Single";
+                        const previewUrl = track.previewUrl;
+                        const coverImg = track.artworkUrl100 ? track.artworkUrl100.replace('100x100bb', '200x200bb') : '';
+                        const ytSearchUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(artist + " " + title + " full song audio")}`;
 
                         html += `
                         <div style="background:var(--inner-box); border:1px solid var(--border-color); border-radius:12px; padding:12px; margin-bottom:12px; display:flex; gap:12px; align-items:center;">
-                            <img src="${coverImg}" style="width:60px; height:60px; border-radius:8px; object-fit:cover;">
+                            <img src="${escapeHtmlText(coverImg)}" style="width:60px; height:60px; border-radius:8px; object-fit:cover;">
                             <div style="flex-grow:1; overflow:hidden;">
-                                <h4 style="font-size:0.95rem; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${title}</h4>
-                                <p style="font-size:0.75rem; color:var(--text-sub); margin:2px 0;">Artist: <b>${artist}</b></p>
-                                <p style="font-size:0.7rem; color:var(--text-sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Album: ${album}</p>
+                                <h4 style="font-size:0.95rem; color:var(--text-main); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtmlText(title)}</h4>
+                                <p style="font-size:0.75rem; color:var(--text-sub); margin:2px 0;">Artist: <b>${escapeHtmlText(artist)}</b></p>
+                                <p style="font-size:0.7rem; color:var(--text-sub); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Album: ${escapeHtmlText(album)}</p>
                                 <label style="font-size:0.65rem; color:var(--green-live); display:block; margin-top:4px;">30s Audio Preview:</label>
-                                <audio controls src="${previewUrl}" style="width:100%; height:28px; margin-top:2px;"></audio>
+                                <audio controls src="${escapeHtmlText(previewUrl)}" style="width:100%; height:28px; margin-top:2px;"></audio>
                                 
                                 <div style="display:flex; gap:6px; margin-top:8px;">
-                                    <a href="${previewUrl}" download="${title} - ${artist}.mp3" target="_blank" class="btn" style="padding:8px; font-size:0.7rem; flex:1;">⬇️ PREVIEW MP3</a>
-                                    <a href="${ytSearchUrl}" target="_blank" class="btn" style="padding:8px; font-size:0.7rem; flex:1; background:#cc0000; color:#fff; border-color:#cc0000;">🎵 FULL SONG</a>
+                                    <a href="${escapeHtmlText(previewUrl)}" download="${escapeHtmlText(title)} - ${escapeHtmlText(artist)}.mp3" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px; font-size:0.7rem; flex:1;">⬇️ PREVIEW MP3</a>
+                                    <a href="${ytSearchUrl}" target="_blank" rel="noopener noreferrer" class="btn" style="padding:8px; font-size:0.7rem; flex:1; background:#cc0000; color:#fff; border-color:#cc0000;">🎵 FULL SONG</a>
                                 </div>
                             </div>
                         </div>`;
@@ -2553,47 +2560,47 @@
                     html += `</div>`;
                     out.innerHTML = html;
                 } else {
-                    out.innerHTML = `<span style="color:#ff4444;">No results found for "${query}". Try typing the exact artist name or song title!</span>`;
+                    out.innerHTML = `<span style="color:#ff4444;">No results found for "${escapeHtmlText(query)}".</span>`;
                 }
-            } catch(e) {
+            } catch (e) {
                 out.innerHTML = `<span style="color:#ff4444;">Connection error while searching. Please try again.</span>`;
             }
         }
 
         // --- JPG & PNG Image Converter Logic ---
         function convertImageFormat() {
-            let fileInput = document.getElementById('imgConvInput');
-            let targetFormat = document.getElementById('targetFormat').value;
-            let out = document.getElementById('imgConvResult');
+            const fileInput = document.getElementById('imgConvInput');
+            const targetFormat = document.getElementById('targetFormat').value;
+            const out = document.getElementById('imgConvResult');
             
-            if(!fileInput.files || fileInput.files.length === 0) {
+            if (!fileInput.files || fileInput.files.length === 0) {
                 alert("Please select an image file first!");
                 return;
             }
 
-            let file = fileInput.files[0];
+            const file = fileInput.files[0];
             out.style.display = 'block';
             out.innerText = "Converting image...";
 
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = e => {
-                let img = new Image();
+                const img = new Image();
                 img.onload = () => {
-                    let canvas = document.createElement('canvas');
+                    const canvas = document.createElement('canvas');
                     canvas.width = img.width;
                     canvas.height = img.height;
-                    let ctx = canvas.getContext('2d');
+                    const ctx = canvas.getContext('2d');
                     
-                    if(targetFormat === 'image/jpeg') {
+                    if (targetFormat === 'image/jpeg') {
                         ctx.fillStyle = '#FFFFFF';
                         ctx.fillRect(0, 0, canvas.width, canvas.height);
                     }
 
                     ctx.drawImage(img, 0, 0);
                     
-                    let dataUrl = canvas.toDataURL(targetFormat, 0.92);
-                    let ext = targetFormat === 'image/png' ? 'png' : 'jpg';
-                    let filename = `converted-image.${ext}`;
+                    const dataUrl = canvas.toDataURL(targetFormat, 0.92);
+                    const ext = targetFormat === 'image/png' ? 'png' : 'jpg';
+                    const filename = `converted-image.${ext}`;
 
                     out.innerHTML = `<img src="${dataUrl}" style="max-height:150px;"><br>` +
                                     `<button class="btn" style="margin-top:10px;" onclick="directDownloadBlob('${dataUrl}', '${filename}')">⬇️ DOWNLOAD CONVERTED IMAGE</button>`;
@@ -2605,24 +2612,24 @@
 
         // --- Image Color Extractor Logic ---
         function extractImageColors() {
-            let file = document.getElementById('extractImgInput').files[0];
-            let out = document.getElementById('extractResult');
-            if(!file) { alert("Please select an image!"); return; }
+            const file = document.getElementById('extractImgInput').files[0];
+            const out = document.getElementById('extractResult');
+            if (!file) { alert("Please select an image!"); return; }
             out.style.display = 'block'; out.innerText = 'Extracting colors...';
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = e => {
-                let img = new Image();
+                const img = new Image();
                 img.onload = () => {
-                    let cvs = document.createElement('canvas');
-                    let ctx = cvs.getContext('2d');
+                    const cvs = document.createElement('canvas');
+                    const ctx = cvs.getContext('2d');
                     cvs.width = 50; cvs.height = 50;
                     ctx.drawImage(img, 0, 0, 50, 50);
-                    let imgData = ctx.getImageData(0, 0, 50, 50).data;
-                    let colors = [];
-                    for(let i=0; i<imgData.length; i+=4) {
-                        let r = imgData[i], g = imgData[i+1], b = imgData[i+2];
-                        let hex = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
-                        if(!colors.includes(hex) && colors.length < 5) colors.push(hex);
+                    const imgData = ctx.getImageData(0, 0, 50, 50).data;
+                    const colors = [];
+                    for (let i = 0; i < imgData.length; i += 4) {
+                        const r = imgData[i], g = imgData[i+1], b = imgData[i+2];
+                        const hex = "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+                        if (!colors.includes(hex) && colors.length < 5) colors.push(hex);
                     }
                     let html = `<p><b>Extracted Color Palette:</b></p><div style="display:flex; gap:10px; justify-content:center; margin:10px 0;">`;
                     colors.forEach(col => {
@@ -2644,65 +2651,66 @@
         };
 
         function updateUnitOptions() {
-            let type = document.getElementById('convType').value;
-            let uFrom = document.getElementById('unitFrom');
-            let uTo = document.getElementById('unitTo');
-            let keys = Object.keys(unitData[type]);
+            const type = document.getElementById('convType').value;
+            const uFrom = document.getElementById('unitFrom');
+            const uTo = document.getElementById('unitTo');
+            const keys = Object.keys(unitData[type]);
             uFrom.innerHTML = ""; uTo.innerHTML = "";
             keys.forEach(k => {
                 uFrom.innerHTML += `<option value="${k}">${k}</option>`;
                 uTo.innerHTML += `<option value="${k}">${k}</option>`;
             });
-            if(keys.length > 1) uTo.selectedIndex = 1;
+            if (keys.length > 1) uTo.selectedIndex = 1;
             runUnitConversion();
         }
 
         function runUnitConversion() {
-            let type = document.getElementById('convType').value;
-            let val = parseFloat(document.getElementById('convVal').value) || 0;
-            let from = document.getElementById('unitFrom').value;
-            let to = document.getElementById('unitTo').value;
-            let rates = unitData[type];
-            let baseVal = val * rates[from];
-            let finalVal = baseVal / rates[to];
+            const type = document.getElementById('convType').value;
+            const val = parseFloat(document.getElementById('convVal').value) || 0;
+            const from = document.getElementById('unitFrom').value;
+            const to = document.getElementById('unitTo').value;
+            const rates = unitData[type];
+            const baseVal = val * rates[from];
+            const finalVal = baseVal / rates[to];
             document.getElementById('convResult').innerText = `Result: ${finalVal.toFixed(4)} ${to}`;
         }
 
         // --- Random Giveaway / Name Picker Logic ---
         function pickRandomWinner() {
-            let raw = document.getElementById('giveawayNames').value;
-            let out = document.getElementById('giveawayResult');
-            let list = raw.split(/[\n,]+/).map(n => n.trim()).filter(n => n.length > 0);
-            if(list.length === 0) { alert("Please enter names or items!"); return; }
+            const raw = document.getElementById('giveawayNames').value;
+            const out = document.getElementById('giveawayResult');
+            const list = raw.split(/[\n,]+/).map(n => n.trim()).filter(n => n.length > 0);
+            if (list.length === 0) { alert("Please enter names or items!"); return; }
             out.style.display = 'block';
             out.innerText = "🎲 Rolling...";
             let counter = 0;
-            let interval = setInterval(() => {
-                let randomItem = list[Math.floor(Math.random() * list.length)];
+            const interval = setInterval(() => {
+                const randomItem = list[Math.floor(Math.random() * list.length)];
                 out.innerText = "🏆 " + randomItem;
                 counter++;
-                if(counter > 15) {
+                if (counter > 15) {
                     clearInterval(interval);
-                    let winner = list[Math.floor(Math.random() * list.length)];
-                    out.innerHTML = `🎉 WINNER: <span style="background:#00ff66; padding:4px 10px; border-radius:6px; color:#000;">${winner}</span> 🎉`;
+                    const winner = list[Math.floor(Math.random() * list.length)];
+                    out.innerHTML = `🎉 WINNER: <span style="background:#00ff66; padding:4px 10px; border-radius:6px; color:#000;">${escapeHtmlText(winner)}</span> 🎉`;
                 }
             }, 100);
         }
 
         // PDF & Image Converter Logic
         function convertImagesToPdf() {
-            let files = document.getElementById('imgToPdfInput').files;
-            let out = document.getElementById('pdfResult');
+            const files = document.getElementById('imgToPdfInput').files;
+            const out = document.getElementById('pdfResult');
             if (!files.length) { alert("Select images!"); return; }
             out.style.display = 'block'; out.innerText = 'Creating PDF...';
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF();
             let count = 0;
             Array.from(files).forEach((file, index) => {
-                let reader = new FileReader();
+                const reader = new FileReader();
                 reader.onload = e => {
                     if (index > 0) pdf.addPage();
-                    pdf.addImage(e.target.result, 'JPEG', 10, 10, 190, 0);
+                    const imgFormat = file.type === 'image/png' ? 'PNG' : 'JPEG';
+                    pdf.addImage(e.target.result, imgFormat, 10, 10, 190, 0);
                     count++;
                     if (count === files.length) {
                         pdf.save('ConvertedDocument.pdf');
@@ -2714,27 +2722,29 @@
         }
 
         function convertPdfToImages() {
-            let file = document.getElementById('pdfToImgInput').files[0];
-            let out = document.getElementById('pdfResult');
+            const file = document.getElementById('pdfToImgInput').files[0];
+            const out = document.getElementById('pdfResult');
             if (!file) { alert("Select a PDF file!"); return; }
             out.style.display = 'block'; out.innerText = 'Extracting pages...';
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = function(e) {
-                let typedarray = new Uint8Array(e.target.result);
+                const typedarray = new Uint8Array(e.target.result);
                 pdfjsLib.getDocument(typedarray).promise.then(pdf => {
                     out.innerHTML = `<p>Found ${pdf.numPages} Pages:</p>`;
-                    for(let i=1; i<=pdf.numPages; i++) {
+                    for (let i = 1; i <= pdf.numPages; i++) {
                         pdf.getPage(i).then(page => {
-                            let viewport = page.getViewport({ scale: 1 });
-                            let canvas = document.createElement('canvas');
-                            let ctx = canvas.getContext('2d');
+                            const viewport = page.getViewport({ scale: 1.5 });
+                            const canvas = document.createElement('canvas');
+                            const ctx = canvas.getContext('2d');
                             canvas.height = viewport.height; canvas.width = viewport.width;
                             page.render({ canvasContext: ctx, viewport: viewport }).promise.then(() => {
-                                let imgUrl = canvas.toDataURL();
+                                const imgUrl = canvas.toDataURL();
                                 out.innerHTML += `<div style="margin:10px 0;"><img src="${imgUrl}"><br><button class="btn" onclick="directDownloadBlob('${imgUrl}', 'Page-${i}.png')">⬇️ Download Page ${i}</button></div>`;
                             });
                         });
                     }
+                }).catch(() => {
+                    out.innerHTML = '<span style="color:#ff4444;">Error reading PDF file.</span>';
                 });
             };
             reader.readAsArrayBuffer(file);
@@ -2742,27 +2752,27 @@
 
         // Background Remover Logic
         function processBgRemove() {
-            let file = document.getElementById('bgInput').files[0];
-            let out = document.getElementById('bgResult');
+            const file = document.getElementById('bgInput').files[0];
+            const out = document.getElementById('bgResult');
             if (!file) { alert("Please select an image!"); return; }
             out.style.display = 'block'; out.innerText = 'Processing transparency...';
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = e => {
-                let img = new Image();
+                const img = new Image();
                 img.onload = () => {
-                    let cvs = document.createElement('canvas');
-                    let ctx = cvs.getContext('2d');
+                    const cvs = document.createElement('canvas');
+                    const ctx = cvs.getContext('2d');
                     cvs.width = img.width; cvs.height = img.height;
                     cvs.drawImage(img, 0, 0);
-                    let imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
-                    let data = imgData.data;
+                    const imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
+                    const data = imgData.data;
                     for (let i = 0; i < data.length; i += 4) {
                         if (data[i] > 220 && data[i+1] > 220 && data[i+2] > 220) {
                             data[i+3] = 0;
                         }
                     }
                     ctx.putImageData(imgData, 0, 0);
-                    let resUrl = cvs.toDataURL();
+                    const resUrl = cvs.toDataURL();
                     out.innerHTML = `<img src="${resUrl}"><br><button class="btn" onclick="directDownloadBlob('${resUrl}', 'No-BG.png')">⬇️ Download Clean PNG</button>`;
                 };
                 img.src = e.target.result;
@@ -2772,109 +2782,126 @@
 
         // Network Ping & Status Checker
         async function checkNetworkPing() {
-            let url = document.getElementById('pingUrl').value;
-            let out = document.getElementById('pingResult');
+            let url = document.getElementById('pingUrl').value.trim();
+            const out = document.getElementById('pingResult');
             if (!url) { alert("Enter a valid URL!"); return; }
+            if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
             out.style.display = 'block'; out.innerText = 'Pinging host...';
-            let start = Date.now();
+            const start = Date.now();
             try {
                 await fetch(url, { mode: 'no-cors' });
-                let time = Date.now() - start;
+                const time = Date.now() - start;
                 out.innerHTML = `<span style="color:var(--green-live);">✅ HOST ONLINE</span><br>Latency / Response Time: <b>${time} ms</b>`;
-            } catch(e) {
+            } catch (e) {
                 out.innerHTML = `<span style="color:#ff4444;">❌ HOST UNREACHABLE OR BLOCKED</span>`;
             }
         }
 
         // Device Info & IP Checker
         async function fetchDeviceInfo() {
-            let out = document.getElementById('ipResult');
+            const out = document.getElementById('ipResult');
             out.style.display = 'block'; out.innerText = 'Fetching specs...';
             try {
-                let res = await fetch('https://api.ipify.org?format=json');
-                let data = await res.json();
-                let info = `<b>IP Address:</b> ${data.ip}<br>` +
-                           `<b>User Agent:</b> ${navigator.userAgent}<br>` +
-                           `<b>Screen Resolution:</b> ${window.screen.width} x ${window.screen.height}<br>` +
-                           `<b>Platform:</b> ${navigator.platform}<br>` +
-                           `<b>Language:</b> ${navigator.language}`;
-                out.innerHTML = info;
-            } catch(e) {
+                const res = await fetch('https://api.ipify.org?format=json');
+                const data = await res.json();
+                out.innerHTML = `<b>IP Address:</b> ${escapeHtmlText(data.ip)}<br>` +
+                                `<b>User Agent:</b> ${escapeHtmlText(navigator.userAgent)}<br>` +
+                                `<b>Screen Resolution:</b> ${window.screen.width} x ${window.screen.height}<br>` +
+                                `<b>Platform:</b> ${escapeHtmlText(navigator.platform)}<br>` +
+                                `<b>Language:</b> ${escapeHtmlText(navigator.language)}`;
+            } catch (e) {
                 out.innerHTML = "Unable to fetch IP details.";
             }
         }
 
-        // Base64 & URL Encoder/Decoder
+        // Base64 & URL Encoder/Decoder (Unicode Safe)
         function runEncode(type) {
-            let txt = document.getElementById('encodeText').value;
-            let out = document.getElementById('encodeResult');
-            if(!txt) { alert("Enter text!"); return; }
+            const txt = document.getElementById('encodeText').value;
+            const out = document.getElementById('encodeResult');
+            if (!txt) { alert("Enter text!"); return; }
             out.style.display = 'block';
             try {
-                if(type === 'b64e') out.innerText = btoa(txt);
-                else if(type === 'b64d') out.innerText = atob(txt);
-                else if(type === 'urle') out.innerText = encodeURIComponent(txt);
-                else if(type === 'urld') out.innerText = decodeURIComponent(txt);
-            } catch(e) {
-                out.innerText = "Error decoding text!";
+                if (type === 'b64e') out.innerText = btoa(unescape(encodeURIComponent(txt)));
+                else if (type === 'b64d') out.innerText = decodeURIComponent(escape(atob(txt)));
+                else if (type === 'urle') out.innerText = encodeURIComponent(txt);
+                else if (type === 'urld') out.innerText = decodeURIComponent(txt);
+            } catch (e) {
+                out.innerText = "Error encoding/decoding text!";
             }
         }
 
         // Text Counter & Case Transformer
         function analyzeText() {
-            let txt = document.getElementById('counterText').value;
-            let words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
-            let chars = txt.length;
-            let lines = txt ? txt.split('\n').length : 0;
+            const txt = document.getElementById('counterText').value;
+            const words = txt.trim() ? txt.trim().split(/\s+/).length : 0;
+            const chars = txt.length;
+            const lines = txt ? txt.split('\n').length : 0;
             document.getElementById('counterStats').innerText = `Words: ${words} | Characters: ${chars} | Lines: ${lines}`;
         }
 
         function changeCase(type) {
-            let field = document.getElementById('counterText');
-            if(type === 'upper') field.value = field.value.toUpperCase();
-            else if(type === 'lower') field.value = field.value.toLowerCase();
+            const field = document.getElementById('counterText');
+            if (type === 'upper') field.value = field.value.toUpperCase();
+            else if (type === 'lower') field.value = field.value.toLowerCase();
             analyzeText();
         }
 
         // Color Picker & Converter
         function convertColorValues() {
-            let hex = document.getElementById('mainColorPicker').value;
-            let r = parseInt(hex.substring(1,3), 16);
-            let g = parseInt(hex.substring(3,5), 16);
-            let b = parseInt(hex.substring(5,7), 16);
+            const hex = document.getElementById('mainColorPicker').value;
+            const r = parseInt(hex.substring(1,3), 16);
+            const g = parseInt(hex.substring(3,5), 16);
+            const b = parseInt(hex.substring(5,7), 16);
             document.getElementById('colorValuesOut').innerHTML = `<b>HEX:</b> ${hex}<br><b>RGB:</b> rgb(${r}, ${g}, ${b})`;
         }
 
-        // Calculator Logic
+        // Safe Calculator Logic (Replaces unsafe eval)
         let calcVal = "";
-        function calcInput(v) { calcVal += v; document.getElementById('calcScreen').value = calcVal; }
-        function clearCalc() { calcVal = ""; document.getElementById('calcScreen').value = ""; }
+        function calcInput(v) {
+            calcVal += v;
+            document.getElementById('calcScreen').value = calcVal;
+        }
+        function clearCalc() {
+            calcVal = "";
+            document.getElementById('calcScreen').value = "";
+        }
         function solveCalc() {
-            try { calcVal = eval(calcVal).toString(); document.getElementById('calcScreen').value = calcVal; }
-            catch(e) { document.getElementById('calcScreen').value = "Error"; calcVal = ""; }
+            if (!calcVal) return;
+            try {
+                if (!/^[0-9+\-*/().\s]+$/.test(calcVal)) {
+                    throw new Error("Invalid characters");
+                }
+                const result = Function('"use strict";return (' + calcVal + ')')();
+                if (!isFinite(result)) throw new Error("Math error");
+                calcVal = Number(result.toFixed(10)).toString();
+                document.getElementById('calcScreen').value = calcVal;
+            } catch (e) {
+                document.getElementById('calcScreen').value = "Error";
+                calcVal = "";
+            }
         }
 
         // General Helper Functions
         function clearResult(id) {
-            let resDiv = document.getElementById(id);
+            const resDiv = document.getElementById(id);
             resDiv.innerHTML = "";
             resDiv.style.display = "none";
         }
 
         function copyToClipboard(text) {
-            if(!text) return;
+            if (!text) return;
             navigator.clipboard.writeText(text).then(() => alert("Copied to Clipboard!"));
         }
 
         function directDownloadBlob(url, filename) {
             fetch(url).then(res => res.blob()).then(blob => {
-                let a = document.createElement('a');
-                let blobUrl = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                const blobUrl = window.URL.createObjectURL(blob);
                 a.href = blobUrl; a.download = filename;
                 document.body.appendChild(a); a.click(); document.body.removeChild(a);
                 window.URL.revokeObjectURL(blobUrl);
             }).catch(() => {
-                let a = document.createElement('a');
+                const a = document.createElement('a');
                 a.href = url;
                 a.download = filename;
                 a.target = '_blank';
@@ -2884,13 +2911,12 @@
             });
         }
 
-        // Existing Tools Script Support
         function sendUnban() {
-            let num = document.getElementById('unbanNum').value;
-            let email = document.getElementById('unbanEmail').value;
-            let reason = document.getElementById('unbanReason').value;
-            if(!num) { alert("Please enter phone number!"); return; }
-            let body = `Hello WhatsApp Support,\n\nMy number ${num} was banned. Reason: ${reason}.\n\nThank you,\n${email}`;
+            const num = document.getElementById('unbanNum').value;
+            const email = document.getElementById('unbanEmail').value;
+            const reason = document.getElementById('unbanReason').value;
+            if (!num) { alert("Please enter phone number!"); return; }
+            const body = `Hello WhatsApp Support,\n\nMy number ${num} was banned. Reason: ${reason}.\n\nThank you,\n${email}`;
             window.location.href = `mailto:support@whatsapp.com?subject=Unban Appeal for ${num}&body=${encodeURIComponent(body)}`;
         }
 
@@ -2942,28 +2968,24 @@
 
         function buildQrPayload() {
             const type = document.getElementById('qrTypeSelect').value;
-            if (type === 'url') {
-                return document.getElementById('qrUrlVal').value.trim();
-            } else if (type === 'text') {
-                return document.getElementById('qrTextVal').value.trim();
-            } else if (type === 'wifi') {
+            if (type === 'url') return document.getElementById('qrUrlVal').value.trim();
+            if (type === 'text') return document.getElementById('qrTextVal').value.trim();
+            if (type === 'wifi') {
                 const ssid = document.getElementById('qrWifiSsid').value.trim();
                 const pass = document.getElementById('qrWifiPass').value;
                 const enc = document.getElementById('qrWifiEnc').value;
-                if (!ssid) return '';
-                return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
-            } else if (type === 'vcard') {
+                return ssid ? `WIFI:T:${enc};S:${ssid};P:${pass};;` : '';
+            }
+            if (type === 'vcard') {
                 const name = document.getElementById('qrVcardName').value.trim();
                 const phone = document.getElementById('qrVcardPhone').value.trim();
                 const email = document.getElementById('qrVcardEmail').value.trim();
                 const org = document.getElementById('qrVcardOrg').value.trim();
                 if (!name && !phone && !email) return '';
                 return `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nORG:${org}\nTEL:${phone}\nEMAIL:${email}\nEND:VCARD`;
-            } else if (type === 'social') {
-                return document.getElementById('qrSocialLink').value.trim();
-            } else if (type === 'app') {
-                return document.getElementById('qrAppLink').value.trim();
             }
+            if (type === 'social') return document.getElementById('qrSocialLink').value.trim();
+            if (type === 'app') return document.getElementById('qrAppLink').value.trim();
             return '';
         }
 
@@ -2983,32 +3005,32 @@
             resDiv.style.display = "block";
             const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=${size}&data=${encodeURIComponent(payload)}&color=${col}&bgcolor=${bgCol}`;
             resDiv.innerHTML = `
-                <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:6px;">Type: <b>${typeLabel}</b></div>
+                <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:6px;">Type: <b>${escapeHtmlText(typeLabel)}</b></div>
                 <img src="${qrUrl}" alt="Generated QR">
-                <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:10px; max-height:60px; overflow:auto;">${payload.replace(/</g, '&lt;')}</div>
+                <div style="font-size:0.75rem; color:var(--text-sub); margin-bottom:10px; max-height:60px; overflow:auto;">${escapeHtmlText(payload)}</div>
                 <button class="btn" onclick="directDownloadBlob('${qrUrl}', 'Dilshan-QR.png')">⬇️ DOWNLOAD QR</button>
-                <button class="btn" style="margin-top:8px;" onclick="copyToClipboard(${JSON.stringify(payload)})">📋 COPY QR DATA</button>
+                <button class="btn" style="margin-top:8px;" onclick='copyToClipboard(${JSON.stringify(payload)})'>📋 COPY QR DATA</button>
                 <button class="btn btn-danger" onclick="clearResult('qrResult')">🗑️ Delete</button>
             `;
         }
 
         function scanQRImage(event) {
-            let file = event.target.files[0];
-            let resDiv = document.getElementById('qrScanResult');
-            if(!file) return;
+            const file = event.target.files[0];
+            const resDiv = document.getElementById('qrScanResult');
+            if (!file) return;
             resDiv.style.display = "block";
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = function(e) {
-                let img = new Image();
+                const img = new Image();
                 img.onload = function() {
-                    let cvs = document.createElement('canvas');
-                    let ctx = cvs.getContext('2d');
+                    const cvs = document.createElement('canvas');
+                    const ctx = cvs.getContext('2d');
                     cvs.width = img.width; cvs.height = img.height;
                     ctx.drawImage(img, 0, 0);
-                    let imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
-                    let code = jsQR(imgData.data, imgData.width, imgData.height);
-                    if(code) {
-                        resDiv.innerHTML = `<b>Scanned Result:</b><p style="margin:8px 0;">${code.data}</p><button class="btn" onclick="copyToClipboard(${JSON.stringify(code.data)})">📋 Copy</button><button class="btn btn-danger" onclick="clearResult('qrScanResult')">🗑️ Delete</button>`;
+                    const imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
+                    const code = jsQR(imgData.data, imgData.width, imgData.height);
+                    if (code) {
+                        resDiv.innerHTML = `<b>Scanned Result:</b><p style="margin:8px 0;">${escapeHtmlText(code.data)}</p><button class="btn" onclick='copyToClipboard(${JSON.stringify(code.data)})'>📋 Copy</button><button class="btn btn-danger" onclick="clearResult('qrScanResult')">🗑️ Delete</button>`;
                     } else {
                         resDiv.innerHTML = `<span style="color:#ff4444;">No QR detected!</span><button class="btn btn-danger" onclick="clearResult('qrScanResult')">🗑️ Delete</button>`;
                     }
@@ -3019,24 +3041,29 @@
         }
 
         function startCameraScan() {
-            let video = document.getElementById('camVideo');
-            let resDiv = document.getElementById('qrScanResult');
+            const video = document.getElementById('camVideo');
+            const resDiv = document.getElementById('qrScanResult');
             video.style.display = "block"; resDiv.style.display = "block";
+            resDiv.innerHTML = "Scanning for QR code...";
             navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }).then(stream => {
-                video.srcObject = stream; video.play();
+                video.srcObject = stream;
+                video.play();
                 requestAnimationFrame(tick);
-            }).catch(() => resDiv.innerHTML = "Camera Error!");
+            }).catch(() => {
+                resDiv.innerHTML = "Camera Error or Permission Denied!";
+            });
             function tick() {
                 if (!video.srcObject) return;
                 if (video.readyState === video.HAVE_ENOUGH_DATA) {
-                    let cvs = document.createElement('canvas');
+                    const cvs = document.createElement('canvas');
                     cvs.width = video.videoWidth; cvs.height = video.videoHeight;
-                    let ctx = cvs.getContext('2d');
+                    const ctx = cvs.getContext('2d');
                     ctx.drawImage(video, 0, 0, cvs.width, cvs.height);
-                    let imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
-                    let code = jsQR(imgData.data, imgData.width, imgData.height);
+                    const imgData = ctx.getImageData(0, 0, cvs.width, cvs.height);
+                    const code = jsQR(imgData.data, imgData.width, imgData.height);
                     if (code) {
-                        resDiv.innerHTML = `<b>Result:</b><p>${code.data}</p><button class="btn" onclick="copyToClipboard(${JSON.stringify(code.data)})">📋 Copy</button>`;
+                        stopCameraStream();
+                        resDiv.innerHTML = `<b>Scanned Result:</b><p style="margin:8px 0;">${escapeHtmlText(code.data)}</p><button class="btn" onclick='copyToClipboard(${JSON.stringify(code.data)})'>📋 Copy</button>`;
                         return;
                     }
                 }
@@ -3045,31 +3072,32 @@
         }
 
         function genBarcode() {
-            let txt = document.getElementById('bcText').value;
-            let col = document.getElementById('bcColor').value;
-            let resDiv = document.getElementById('bcResult');
-            if(!txt) { alert("Enter text!"); return; }
+            const txt = document.getElementById('bcText').value;
+            const col = document.getElementById('bcColor').value;
+            const resDiv = document.getElementById('bcResult');
+            if (!txt) { alert("Enter text!"); return; }
             resDiv.style.display = "block";
             resDiv.innerHTML = `<svg id="bcSvg"></svg><br><button class="btn" id="bcDlBtn">⬇️ Download</button><button class="btn btn-danger" onclick="clearResult('bcResult')">🗑️ Delete</button>`;
             try {
                 JsBarcode("#bcSvg", txt, { lineColor: col, background: "transparent", width: 2, height: 70, displayValue: true });
                 document.getElementById('bcDlBtn').onclick = () => {
-                    let svg64 = btoa(new XMLSerializer().serializeToString(document.getElementById('bcSvg')));
+                    const svg64 = btoa(unescape(encodeURIComponent(new XMLSerializer().serializeToString(document.getElementById('bcSvg')))));
                     directDownloadBlob('data:image/svg+xml;base64,' + svg64, 'Barcode.svg');
                 };
-            } catch(e) { resDiv.innerHTML = "Invalid Format!"; }
+            } catch (e) { resDiv.innerHTML = "Invalid Format!"; }
         }
 
         function genCustomPass() {
-            let pref = document.getElementById('passPrefix').value;
-            let len = parseInt(document.getElementById('passLen').value) || 12;
-            let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
+            const pref = document.getElementById('passPrefix').value;
+            const len = parseInt(document.getElementById('passLen').value) || 12;
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%";
             let res = pref;
-            for(let i=0; i < (len - pref.length); i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
+            const rem = Math.max(0, len - pref.length);
+            for (let i = 0; i < rem; i++) res += chars.charAt(Math.floor(Math.random() * chars.length));
             document.getElementById('passOut').value = res;
         }
 
-        // --- TikTok Downloader Logic with See More Caption ---
+        // --- TikTok Downloader Logic ---
         let ttCurrentData = null;
         let ttCaptionExpanded = false;
         const TT_CAPTION_LIMIT = 110;
@@ -3122,7 +3150,8 @@
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
         function renderTtCaptionHtml(rawTitle) {
@@ -3246,7 +3275,7 @@
                     const hdVideoUrl = info.hdplay || info.play || "";
                     const stdVideoUrl = info.play || "";
                     const wmVideoUrl = info.wmplay || stdVideoUrl;
-                    const audioUrl = info.music || info.music_info?.play || "";
+                    const audioUrl = info.music || (info.music_info && info.music_info.play) || "";
 
                     let html = `
                         <div class="tt-meta-card">
@@ -3301,9 +3330,7 @@
                         });
                         html += `</div>`;
                     } else if (stdVideoUrl) {
-                        html += `
-                            <video controls src="${escapeHtmlText(stdVideoUrl)}" style="width:100%; border-radius:12px; margin-bottom:14px;"></video>
-                        `;
+                        html += `<video controls src="${escapeHtmlText(stdVideoUrl)}" style="width:100%; border-radius:12px; margin-bottom:14px;"></video>`;
                     }
 
                     html += `<div style="font-size:0.75rem; font-weight:800; letter-spacing:0.6px; color:var(--text-sub); margin-bottom:10px; text-align:left;">SELECT QUALITY TO DOWNLOAD:</div>`;
@@ -3311,19 +3338,15 @@
                     if (isSlideshow) {
                         html += `<button id="ttDownloadSelectedBtn" class="btn btn-primary-light" style="margin-bottom:8px;" onclick="downloadSelectedTtPhotos()">Download All Selected Photos (${images.length})</button>`;
                     }
-
                     if (hdVideoUrl) {
                         html += `<button class="btn ${!isSlideshow ? 'btn-primary-light' : ''}" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(hdVideoUrl)}', 'TikTok-HD-No-Watermark.mp4')">Download HD Video (No Watermark)</button>`;
                     }
-
                     if (stdVideoUrl) {
                         html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(stdVideoUrl)}', 'TikTok-Standard-No-Watermark.mp4')">Download Standard Video (No Watermark)</button>`;
                     }
-
                     if (wmVideoUrl) {
                         html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(wmVideoUrl)}', 'TikTok-Watermark.mp4')">Download Watermark Video</button>`;
                     }
-
                     if (audioUrl) {
                         html += `<button class="btn" style="margin-bottom:8px;" onclick="directDownloadBlob('${escapeHtmlText(audioUrl)}', 'TikTok-Audio.mp3')">Download Audio (MP3 / Sound)</button>`;
                     }
@@ -3349,42 +3372,44 @@
         }
 
         function genWAUrl() {
-            let num = document.getElementById('waNum').value;
-            let msg = document.getElementById('waMsg').value;
-            let out = document.getElementById('waUrlOut');
-            if(!num) { alert("Enter number!"); return; }
-            let link = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
+            const num = document.getElementById('waNum').value.replace(/\D/g, '');
+            const msg = document.getElementById('waMsg').value;
+            const out = document.getElementById('waUrlOut');
+            if (!num) { alert("Enter number!"); return; }
+            const link = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
             out.style.display = "block";
-            out.innerHTML = `<a href="${link}" target="_blank" class="btn" style="display:block; margin-bottom:8px;">💬 Open WhatsApp</a><button class="btn btn-danger" onclick="clearResult('waUrlOut')">🗑️ Delete</button>`;
+            out.innerHTML = `<a href="${link}" target="_blank" rel="noopener noreferrer" class="btn" style="display:block; margin-bottom:8px;">💬 Open WhatsApp</a><button class="btn btn-danger" onclick="clearResult('waUrlOut')">🗑️ Delete</button>`;
         }
 
         function genGroupQR() {
-            let url = document.getElementById('grpUrl').value;
-            let resDiv = document.getElementById('grpQrOut');
-            if(!url) { alert("Enter Group Link!"); return; }
+            const url = document.getElementById('grpUrl').value.trim();
+            const resDiv = document.getElementById('grpQrOut');
+            if (!url) { alert("Enter Group Link!"); return; }
             resDiv.style.display = "block";
-            let qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=${encodeURIComponent(url)}`;
             resDiv.innerHTML = `<img src="${qrUrl}"><br><button class="btn" onclick="directDownloadBlob('${qrUrl}', 'GroupQR.png')">⬇️ Download QR</button><button class="btn btn-danger" onclick="clearResult('grpQrOut')">🗑️ Delete</button>`;
         }
 
         function splitCatalogImage() {
-            let file = document.getElementById('splitInput').files[0];
-            let out = document.getElementById('splitOut');
-            if(!file) { alert("Select Image!"); return; }
+            const file = document.getElementById('splitInput').files[0];
+            const out = document.getElementById('splitOut');
+            if (!file) { alert("Select Image!"); return; }
             out.style.display = 'block'; out.innerHTML = "Splitting Image...";
-            let reader = new FileReader();
+            const reader = new FileReader();
             reader.onload = e => {
-                let img = new Image();
+                const img = new Image();
                 img.onload = () => {
-                    let tileW = img.width / 3, tileH = img.height / 2;
+                    const tileW = img.width / 3, tileH = img.height / 2;
                     out.innerHTML = "<p>6 Grid Parts Created:</p>";
-                    for(let r=0; r<2; r++) {
-                        for(let c=0; c<3; c++) {
-                            let cvs = document.createElement('canvas');
+                    let tileNum = 1;
+                    for (let r = 0; r < 2; r++) {
+                        for (let c = 0; c < 3; c++) {
+                            const cvs = document.createElement('canvas');
                             cvs.width = tileW; cvs.height = tileH;
                             cvs.getContext('2d').drawImage(img, c*tileW, r*tileH, tileW, tileH, 0, 0, tileW, tileH);
-                            let dataUrl = cvs.toDataURL();
-                            out.innerHTML += `<div style="margin:10px 0;"><img src="${dataUrl}" style="width:100px;"><br><button class="btn" onclick="directDownloadBlob('${dataUrl}', 'Tile.png')">⬇️ Download Tile</button></div>`;
+                            const dataUrl = cvs.toDataURL();
+                            out.innerHTML += `<div style="margin:10px 0;"><img src="${dataUrl}" style="width:100px;"><br><button class="btn" onclick="directDownloadBlob('${dataUrl}', 'Tile-${tileNum}.png')">⬇️ Download Tile ${tileNum}</button></div>`;
+                            tileNum++;
                         }
                     }
                 };
